@@ -233,18 +233,18 @@ body {
   border: none;
   border-radius: 999px;
   padding: 0.55rem 0.95rem;
-  background: var(--teal-deep);
-  color: #f4faf7;
+  background: #bfe6ff;
+  color: #123c56;
   font: inherit;
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(20, 82, 67, 0.28);
+  box-shadow: 0 10px 28px rgba(80, 160, 210, 0.28);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .tetris-toggle:hover {
-  background: var(--teal);
+  background: #a5dcff;
   transform: translateY(-1px);
 }
 
