@@ -2,95 +2,292 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>十七 · 个人网站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>马廷昊 · AI 产品经理</title>
+  <meta name="description" content="马廷昊，AI 产品经理。在这里记录产品思考与文章，并持续发布亲手打造的独立 App 项目。" />
+
+  <!-- Entrance guard + initial layout mode before first paint -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("js-anim");
+      }
+      var vw = d.clientWidth || window.innerWidth;
+      var vh = d.clientHeight || window.innerHeight;
+      var isPort = vw <= vh;
+      var isLand = vw > vh && vh < 500;
+      var isHp = isPort || isLand || vw < 768;
+      if (isPort) d.classList.add("m-port");
+      if (isLand) d.classList.add("m-land");
+      if (isHp) d.classList.add("m-hp");
+      if (!isPort && !isLand) d.classList.add("sticky");
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="page">
-    <header class="hero">
-      <p class="brand">十七</p>
-      <h1 class="headline">你好，这里是我的个人小站</h1>
-      <p class="tagline">产品经理 · 一个能算数的角落</p>
-    </header>
+  <!-- =====================================================================
+       SECTION 1: GLOBE HERO (Sticky on desktop, real 3D dotted globe canvas)
+       ===================================================================== -->
+  <div class="hwrap" id="hwrap">
+    <section class="hero" id="top" aria-label="马廷昊个人简介">
+      <div class="gwrap" aria-hidden="true">
+        <canvas id="globe"></canvas>
+      </div>
 
-    <main>
-      <section class="calculator-section" aria-labelledby="calc-title">
-        <h2 id="calc-title">计算器</h2>
-        <p class="section-desc">加减乘除，点一点就算完</p>
+      <div class="hf">
+        <a href="#top" class="logo ent" aria-label="马廷昊 · 返回顶部">
+          <svg viewBox="0 0 96 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Heavy geometric MTH wordmark -->
+            <path d="M0 30V1H8.4L15.4 16.4L22.4 1H30.8V30H23.2V14.2L17.4 26.8H13.4L7.6 14.2V30H0Z" fill="currentColor" />
+            <path d="M35.5 8.1V1H61.5V8.1H52.5V30H44.5V8.1H35.5Z" fill="currentColor" />
+            <path d="M66.2 30V1H74.2V11.8H85.2V1H93.2V30H85.2V19H74.2V30H66.2Z" fill="currentColor" />
+          </svg>
+        </a>
 
-        <div class="calculator" role="application" aria-label="简易计算器">
-          <div class="display" id="display" aria-live="polite">0</div>
-          <div class="keys">
-            <button type="button" class="key key-fn" data-action="clear">AC</button>
-            <button type="button" class="key key-fn" data-action="sign">±</button>
-            <button type="button" class="key key-fn" data-action="percent">%</button>
-            <button type="button" class="key key-op" data-action="operator" data-value="/">÷</button>
+        <nav aria-label="主导航">
+          <ul class="vnav">
+            <li><a href="#writing" class="ent">WRITING / 文章</a></li>
+            <li><a href="#apps" class="ent">APPS / 项目</a></li>
+          </ul>
+        </nav>
 
-            <button type="button" class="key" data-action="digit" data-value="7">7</button>
-            <button type="button" class="key" data-action="digit" data-value="8">8</button>
-            <button type="button" class="key" data-action="digit" data-value="9">9</button>
-            <button type="button" class="key key-op" data-action="operator" data-value="*">×</button>
-
-            <button type="button" class="key" data-action="digit" data-value="4">4</button>
-            <button type="button" class="key" data-action="digit" data-value="5">5</button>
-            <button type="button" class="key" data-action="digit" data-value="6">6</button>
-            <button type="button" class="key key-op" data-action="operator" data-value="-">−</button>
-
-            <button type="button" class="key" data-action="digit" data-value="1">1</button>
-            <button type="button" class="key" data-action="digit" data-value="2">2</button>
-            <button type="button" class="key" data-action="digit" data-value="3">3</button>
-            <button type="button" class="key key-op" data-action="operator" data-value="+">+</button>
-
-            <button type="button" class="key key-zero" data-action="digit" data-value="0">0</button>
-            <button type="button" class="key" data-action="decimal">.</button>
-            <button type="button" class="key key-eq" data-action="equals">=</button>
+        <div class="copy" id="hero-copy">
+          <p class="over ent">AI PRODUCT MANAGER · MATINGHAO.COM</p>
+          <h1 class="hl" id="hero-hl">
+            <span class="ln ln-cn ent">马廷昊</span>
+            <span class="ln ln-cn ent">AI 产品经理</span>
+            <span class="ln ln-en ent">BUILD &amp; WRITE.</span>
+          </h1>
+          <p class="lede ent" id="hero-lede">
+            聚焦 AI 应用探索与产品打磨。在这里记录我的产品思考与文章，并持续发布亲手打造的独立 App 项目。
+          </p>
+          <div class="btns ent" id="hero-btns">
+            <a href="#writing" class="btn btn-fill">WRITING · 文章</a>
+            <a href="#apps" class="btn btn-out">APPS · 项目</a>
           </div>
         </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>© 2026 十七</p>
-    </footer>
+      </div>
+    </section>
   </div>
 
-  <aside class="tetris-widget" id="tetris-widget" aria-label="俄罗斯方块">
-    <button type="button" class="tetris-toggle" id="tetris-toggle" aria-expanded="true" aria-controls="tetris-panel">
-      <span class="tetris-toggle-icon" aria-hidden="true">▣</span>
-      <span>方块</span>
-    </button>
-    <div class="tetris-panel" id="tetris-panel">
-      <div class="tetris-top">
-        <p class="tetris-title">俄罗斯方块</p>
-        <div class="tetris-meta">
-          <span>分 <strong id="tetris-score">0</strong></span>
-          <span>行 <strong id="tetris-lines">0</strong></span>
+  <!-- =====================================================================
+       TRANSITION: COBALT HORIZON GLOW ("Planet edge" scroll transition)
+       ===================================================================== -->
+  <div class="hz" id="hz" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       SECTION 2: PINNED EDITORIAL HEADER + ARTICLES / WRITING SLOTS
+       ===================================================================== -->
+  <section class="writing" id="writing" aria-labelledby="writing-heading">
+    <div class="pin">
+      <div class="ph" id="writing-ph" aria-hidden="true">
+        <div class="ph-inner">
+          <!-- Bespoke architectural cobalt/midnight artwork plate -->
+          <svg class="ph-art" viewBox="0 0 440 236" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="artGlow" cx="76%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.82" />
+                <stop offset="46%" stop-color="#1b3a8a" stop-opacity="0.44" />
+                <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="artGlow2" cx="22%" cy="84%" r="55%">
+                <stop offset="0%" stop-color="#5a80ff" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="artSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#2f63ff" stop-opacity="0.04" />
+              </linearGradient>
+            </defs>
+            <rect width="440" height="236" fill="#0f1726" />
+            <rect width="440" height="236" fill="url(#artGlow)" />
+            <rect width="440" height="236" fill="url(#artGlow2)" />
+
+            <!-- Fine architectural coordinate grid -->
+            <g stroke="#ffffff" stroke-opacity="0.075" stroke-width="1">
+              <line x1="0" y1="48" x2="440" y2="48" />
+              <line x1="0" y1="96" x2="440" y2="96" />
+              <line x1="0" y1="144" x2="440" y2="144" />
+              <line x1="0" y1="192" x2="440" y2="192" />
+              <line x1="88" y1="0" x2="88" y2="236" />
+              <line x1="176" y1="0" x2="176" y2="236" />
+              <line x1="264" y1="0" x2="264" y2="236" />
+              <line x1="352" y1="0" x2="352" y2="236" />
+            </g>
+
+            <!-- Concentric orbital arcs -->
+            <g fill="none" stroke-linecap="round">
+              <circle cx="322" cy="118" r="146" stroke="#a9bcff" stroke-opacity="0.14" stroke-width="1" />
+              <circle cx="322" cy="118" r="102" stroke="#5a80ff" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 6" />
+              <circle cx="322" cy="118" r="58" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+              <path d="M36 184 C132 162, 206 72, 322 118" stroke="#5a80ff" stroke-width="1.6" stroke-opacity="0.9" />
+              <path d="M88 64 C174 44, 248 164, 384 96" stroke="#ffffff" stroke-width="1" stroke-opacity="0.45" />
+            </g>
+
+            <!-- Modular editorial cards silhouette -->
+            <g transform="translate(36 42)">
+              <rect x="0" y="0" width="136" height="84" rx="6" fill="url(#artSweep)" stroke="#ffffff" stroke-opacity="0.18" />
+              <rect x="14" y="16" width="52" height="5" rx="2.5" fill="#5a80ff" />
+              <rect x="14" y="30" width="102" height="4" rx="2" fill="#ffffff" fill-opacity="0.72" />
+              <rect x="14" y="42" width="84" height="4" rx="2" fill="#ffffff" fill-opacity="0.4" />
+              <rect x="14" y="54" width="66" height="4" rx="2" fill="#ffffff" fill-opacity="0.24" />
+            </g>
+
+            <!-- Luminous focal nodes -->
+            <circle cx="322" cy="118" r="5" fill="#ffffff" />
+            <circle cx="322" cy="118" r="11" fill="#2f63ff" fill-opacity="0.45" />
+            <circle cx="206" cy="112" r="3" fill="#a9bcff" />
+            <circle cx="132" cy="154" r="2.5" fill="#ffffff" fill-opacity="0.8" />
+
+            <!-- Micro mono telemetry labels -->
+            <text x="24" y="214" fill="#a9bcff" fill-opacity="0.78" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">
+              WRITING ARCHIVE // 2026
+            </text>
+            <text x="416" y="214" text-anchor="end" fill="#ffffff" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">
+              39.9°N 116.4°E
+            </text>
+          </svg>
         </div>
       </div>
-      <canvas id="tetris-canvas" width="200" height="400" aria-label="游戏画布"></canvas>
-      <div class="tetris-hint" id="tetris-hint">方向键移动 · 上键旋转 · 空格下落</div>
-      <div class="tetris-controls" aria-hidden="true">
-        <button type="button" class="tetris-btn" data-tetris="left">←</button>
-        <button type="button" class="tetris-btn" data-tetris="down">↓</button>
-        <button type="button" class="tetris-btn" data-tetris="right">→</button>
-        <button type="button" class="tetris-btn" data-tetris="rotate">↻</button>
-        <button type="button" class="tetris-btn tetris-btn-drop" data-tetris="drop">落</button>
+
+      <h2 class="big" id="writing-heading">
+        <span class="ln ln-cn">记录思考</span>
+        <span class="ln ln-cn">拆解产品</span>
+        <span class="ln ln-cn">文章专栏</span>
+        <span class="ln ln-en">WRITING<span class="dot">.</span></span>
+      </h2>
+    </div>
+
+    <div class="col">
+      <div class="intro" id="writing-intro">
+        <p>
+          在这里持续记录关于 AI 产品方法论、大模型应用落地、交互范式演进与独立开发的深度文章。
+        </p>
+        <p>
+          文章内容正在筹备整理中，下方已先搭好结构与预留位；后续定稿即可直接填入并开启站内阅读体验。
+        </p>
+        <div class="ilinks">
+          <a href="#apps">查看 App 项目</a>
+          <a href="#top">返回地球首页</a>
+        </div>
       </div>
-      <div class="tetris-actions">
-        <button type="button" class="tetris-action" id="tetris-start">开始</button>
-        <button type="button" class="tetris-action" id="tetris-pause" disabled>暂停</button>
-      </div>
-      <div class="tetris-overlay" id="tetris-overlay">
-        <p id="tetris-overlay-text">准备好了？</p>
+
+      <ul class="articles" id="articles-list" aria-label="文章列表">
+        <!-- Populated from content.js -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: APPS HORIZONTAL SCROLL SCENE (3D Stage + Giant Letters + Cards)
+       ===================================================================== -->
+  <section class="track" id="apps" aria-label="独立 App 项目展示">
+    <div class="scene" id="apps-scene">
+      <!-- Scroll-scrubbed pure-code 3D spatial App rig + rising #111 ground band -->
+      <canvas id="stage-canvas" aria-hidden="true"></canvas>
+
+      <!-- Giant sliding letters layered behind the dark centerpiece via darken blend -->
+      <div class="giant" id="giant-text" aria-hidden="true">APP PROJECTS</div>
+
+      <!-- Smooth scroll-velocity readout -->
+      <div class="speed" id="speed-readout" aria-hidden="true">00 KM/H</div>
+
+      <!-- Dark lower band holding the horizontal strip + cards + bottom pill -->
+      <div class="band" id="apps-band">
+        <div class="strip" id="apps-strip">
+          <div class="slead">
+            <h2 class="shl">
+              <span>从零到一</span>
+              <span>亲手打造的</span>
+              <span class="cobalt">独立 APP 项目</span>
+            </h2>
+            <div class="slead-copy">
+              <p>
+                作为 AI 产品经理，我相信最好的产品直觉来自亲手把想法做成真实可用的工具。
+              </p>
+              <p>
+                以下项目位已为即将上线的独立 App 预留——涵盖 iOS、macOS 与 AI Web 应用，后续持续更新。
+              </p>
+            </div>
+          </div>
+
+          <!-- App cards populated dynamically from content.js -->
+          <div class="cards-wrap" id="apps-cards"></div>
+        </div>
+
+        <a href="#contact" class="spill" id="apps-pill">MORE &amp; CONTACT ↓</a>
       </div>
     </div>
-  </aside>
+  </section>
 
-  <script src="script.js"></script>
-  <script src="tetris.js"></script>
+  <!-- =====================================================================
+       FOOTER: MINIMAL CLOSING & CONTACT
+       ===================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="footer-logo" aria-label="返回顶部">
+          <svg viewBox="0 0 96 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 30V1H8.4L15.4 16.4L22.4 1H30.8V30H23.2V14.2L17.4 26.8H13.4L7.6 14.2V30H0Z" fill="currentColor" />
+            <path d="M35.5 8.1V1H61.5V8.1H52.5V30H44.5V8.1H35.5Z" fill="currentColor" />
+            <path d="M66.2 30V1H74.2V11.8H85.2V1H93.2V30H85.2V19H74.2V30H66.2Z" fill="currentColor" />
+          </svg>
+        </a>
+        <p class="footer-title">马廷昊 · AI 产品经理</p>
+        <p class="footer-desc">记录产品思考，持续创造 AI 时代的独立作品。</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-label">NAVIGATION</p>
+          <ul>
+            <li><a href="#top">首页 · HOME</a></li>
+            <li><a href="#writing">文章专栏 · WRITING</a></li>
+            <li><a href="#apps">App 项目 · APPS</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">CONNECT</p>
+          <ul id="footer-contacts">
+            <!-- Populated from content.js -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 马廷昊</span>
+      <span>MATINGHAO.COM · DESIGNED FOR WRITING &amp; APPS</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       DETAIL MODAL / READER DRAWER (for Articles & App Projects)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet" id="modal-sheet">
+      <div class="modal-top">
+        <span class="modal-kicker" id="modal-kicker">WRITING · 01</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="关闭窗口">ESC · 关闭</button>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-meta" id="modal-meta"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="landdots.js"></script>
+  <script src="content.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
