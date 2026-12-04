@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>马廷昊 · AI 产品经理</title>
-  <meta name="description" content="马廷昊，AI 产品经理。在这里记录产品思考与文章，并持续发布亲手打造的独立 App 项目。" />
+  <title>马廷昊-持续进化的AIPM</title>
+  <meta name="description" content="马廷昊-持续进化的AIPM。AI 不该停在概念里，而要真正落在业务中。" />
 
   <!-- Entrance guard + initial layout mode before first paint -->
   <script>
@@ -17,10 +17,8 @@
       var vh = d.clientHeight || window.innerHeight;
       var isPort = vw <= vh;
       var isLand = vw > vh && vh < 500;
-      var isHp = isPort || isLand || vw < 768;
       if (isPort) d.classList.add("m-port");
       if (isLand) d.classList.add("m-land");
-      if (isHp) d.classList.add("m-hp");
       if (!isPort && !isLand) d.classList.add("sticky");
     })();
   </script>
@@ -34,185 +32,397 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Subtle cobalt view-switch progress hairline -->
+  <div class="route-bar" id="route-bar" aria-hidden="true"></div>
+
   <!-- =====================================================================
-       SECTION 1: GLOBE HERO (Sticky on desktop, real 3D dotted globe canvas)
+       FIXED TOP NAVIGATION BAR (Left MTH · Center 01-04 Tabs · Right Email)
        ===================================================================== -->
-  <div class="hwrap" id="hwrap">
-    <section class="hero" id="top" aria-label="马廷昊个人简介">
-      <div class="gwrap" aria-hidden="true">
-        <canvas id="globe"></canvas>
+  <header class="topbar" id="topbar">
+    <a href="#home" class="topbar-logo ent" data-route="home" aria-label="马廷昊-持续进化的AIPM · 返回首页">
+      <svg viewBox="0 0 96 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 30V1H8.4L15.4 16.4L22.4 1H30.8V30H23.2V14.2L17.4 26.8H13.4L7.6 14.2V30H0Z" fill="currentColor" />
+        <path d="M35.5 8.1V1H61.5V8.1H52.5V30H44.5V8.1H35.5Z" fill="currentColor" />
+        <path d="M66.2 30V1H74.2V11.8H85.2V1H93.2V30H85.2V19H74.2V30H66.2Z" fill="currentColor" />
+      </svg>
+    </a>
+
+    <nav class="topnav ent" aria-label="主导航">
+      <a href="#home" class="nav-tab is-active" data-route="home" aria-current="page">
+        <span class="nav-num">01</span><span>首页</span>
+      </a>
+      <a href="#writing" class="nav-tab" data-route="writing">
+        <span class="nav-num">02</span><span>文章</span>
+      </a>
+      <a href="#projects" class="nav-tab" data-route="projects">
+        <span class="nav-num">03</span><span>项目</span>
+      </a>
+      <a href="#about" class="nav-tab" data-route="about">
+        <span class="nav-num">04</span><span>关于我</span>
+      </a>
+    </nav>
+
+    <a href="mailto:matinghao1@outlook.com" class="topbar-mail ent">matinghao1@outlook.com</a>
+  </header>
+
+  <main class="views-root" id="views-root">
+    <!-- ===================================================================
+         VIEW 1: 首页 (#home)
+         Restored KV Sticky 3D Globe + Cobalt Horizon Glow Scroll Transition
+         + kangkangpm.com Editorial Homepage Architecture (Viewpoint, Selected Work,
+           Selected Writing, About Teaser, Contact Band)
+         =================================================================== -->
+    <section class="page-view is-active" id="view-home" data-view="home" aria-label="首页">
+      <!-- 1A. Sticky 3D Globe Hero -->
+      <div class="hwrap" id="hwrap">
+        <section class="hero" id="top" aria-label="首屏简介">
+          <div class="gwrap" aria-hidden="true">
+            <canvas id="globe"></canvas>
+          </div>
+
+          <div class="hero-chrome">
+            <!-- Top editorial telemetry row (inspired by kangkangpm.com) -->
+            <div class="hero-topmeta ent" id="hero-topmeta">
+              <span>AI PRODUCT MANAGER</span>
+              <span>OPERATING FROM CN · UTC+8</span>
+            </div>
+
+            <!-- Main left KV-style display block -->
+            <div class="copy" id="hero-copy">
+              <p class="over ent">MATINGHAO.COM · ARCHIVE 2026</p>
+              <h1 class="hl" id="hero-hl">
+                <span class="ln ln-cn ent">马廷昊<span class="dash">-</span></span>
+                <span class="ln ln-cn ent">持续进化的<span class="hl-en-inline">AIPM</span></span>
+              </h1>
+              <p class="lede ent" id="hero-lede">
+                AI 不该停在概念里，而要真正落在业务中
+              </p>
+            </div>
+
+            <!-- Bottom hairline editorial bar (inspired by kangkangpm.com) -->
+            <div class="hero-botmeta ent" id="hero-botmeta">
+              <div class="hero-bot-left">
+                <strong>马廷昊-持续进化的AIPM</strong>
+                <span>聚焦真实业务落地与独立 AI 产品创造</span>
+              </div>
+              <div class="hero-bot-right">
+                <span class="hero-archive">ARCHIVE SINCE 2026</span>
+                <button type="button" class="hero-scroll-cue" id="hero-scroll-btn">
+                  <span>SCROLL</span>
+                  <span class="scroll-line" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <div class="hf">
-        <a href="#top" class="logo ent" aria-label="马廷昊 · 返回顶部">
-          <svg viewBox="0 0 96 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Heavy geometric MTH wordmark -->
-            <path d="M0 30V1H8.4L15.4 16.4L22.4 1H30.8V30H23.2V14.2L17.4 26.8H13.4L7.6 14.2V30H0Z" fill="currentColor" />
-            <path d="M35.5 8.1V1H61.5V8.1H52.5V30H44.5V8.1H35.5Z" fill="currentColor" />
-            <path d="M66.2 30V1H74.2V11.8H85.2V1H93.2V30H85.2V19H74.2V30H66.2Z" fill="currentColor" />
-          </svg>
-        </a>
+      <!-- 1B. Restored Cobalt Horizon Glow ("Planet edge" scroll transition) -->
+      <div class="hz" id="hz" aria-hidden="true"></div>
 
-        <nav aria-label="主导航">
-          <ul class="vnav">
-            <li><a href="#writing" class="ent">WRITING / 文章</a></li>
-            <li><a href="#apps" class="ent">APPS / 项目</a></li>
-          </ul>
-        </nav>
+      <!-- 1C. Home Editorial Flow (inspired by kangkangpm.com) -->
+      <div class="home-editorial" id="home-editorial">
+        <!-- Band 00: VIEWPOINT · 我的判断 (Big Statement + 3 Horizontal Interactive Cards) -->
+        <section class="ed-band ed-viewpoint" id="home-viewpoint" aria-labelledby="vp-heading">
+          <div class="ed-container">
+            <div class="ed-kicker-row">
+              <span class="ed-kicker">00 / VIEWPOINT · 我的判断</span>
+              <span class="ed-meta-r">THREE PRINCIPLES</span>
+            </div>
 
-        <div class="copy" id="hero-copy">
-          <p class="over ent">AI PRODUCT MANAGER · MATINGHAO.COM</p>
-          <h1 class="hl" id="hero-hl">
-            <span class="ln ln-cn ent">马廷昊</span>
-            <span class="ln ln-cn ent">AI 产品经理</span>
-            <span class="ln ln-en ent">BUILD &amp; WRITE.</span>
-          </h1>
-          <p class="lede ent" id="hero-lede">
-            聚焦 AI 应用探索与产品打磨。在这里记录我的产品思考与文章，并持续发布亲手打造的独立 App 项目。
-          </p>
-          <div class="btns ent" id="hero-btns">
-            <a href="#writing" class="btn btn-fill">WRITING · 文章</a>
-            <a href="#apps" class="btn btn-out">APPS · 项目</a>
+            <blockquote class="vp-statement" id="vp-heading">
+              <span class="vp-quote-mark" aria-hidden="true">“</span>
+              AI 不该停在概念里，<br class="vp-br" />而要真正落在业务中。
+            </blockquote>
+
+            <div class="principles-grid" id="principles-grid" aria-label="产品核心三原则">
+              <!-- Populated from content.js -->
+            </div>
+
+            <div class="vp-foot">
+              <button type="button" class="ed-down-link" id="vp-down-btn">
+                往下看精选预留 <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 01: SELECTED WORK · 精选项目预览 (2-Card Teaser -> View 3: 项目) -->
+        <section class="ed-band ed-work" id="home-work" aria-labelledby="hw-heading">
+          <div class="ed-container">
+            <div class="ed-head">
+              <div>
+                <p class="ed-kicker">01 / SELECTED WORK · 精选项目</p>
+                <h2 class="ed-title" id="hw-heading">
+                  我把这些判断，<br />做进了产品里。
+                </h2>
+              </div>
+              <a href="#projects" class="ed-more-btn" data-route="projects">
+                全部项目 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="work-preview-grid" id="home-work-grid">
+              <!-- First 2 project slots populated from content.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 02: WRITING · 精选文章预览 (3-Card Teaser -> View 2: 文章) -->
+        <section class="ed-band ed-writing" id="home-writing" aria-labelledby="hwr-heading">
+          <div class="ed-container">
+            <div class="ed-head">
+              <div>
+                <p class="ed-kicker">02 / WRITING · 精选文章</p>
+                <h2 class="ed-title" id="hwr-heading">
+                  有些问题，<br />写下来才想得明白。
+                </h2>
+              </div>
+              <a href="#writing" class="ed-more-btn" data-route="writing">
+                全部文章 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="writing-preview-grid" id="home-writing-grid">
+              <!-- First 3 article slots populated from content.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 03: ABOUT · 关于我预览 (Asymmetric Teaser -> View 4: 关于我) -->
+        <section class="ed-band ed-about-teaser" id="home-about" aria-labelledby="hab-heading">
+          <div class="ed-container">
+            <div class="ab-teaser-grid">
+              <div class="ab-teaser-copy">
+                <p class="ed-kicker">03 / ABOUT · 关于我</p>
+                <h2 class="ed-title" id="hab-heading">
+                  持续进化。<br />贴近业务，<br />动手交付。
+                </h2>
+                <p class="ab-teaser-desc">
+                  这里会持续记录 AI 产品方法、独立 App 实战复盘，以及一些与真实世界打交道后的诚实思考。
+                </p>
+                <a href="#about" class="ed-more-btn" data-route="about">
+                  更多关于我 <span aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <div class="ab-teaser-visual" aria-hidden="true">
+                <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="teaserGlow" cx="72%" cy="30%" r="72%">
+                      <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.72" />
+                      <stop offset="55%" stop-color="#193377" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="#0f1726" />
+                  <rect width="480" height="320" fill="url(#teaserGlow)" />
+                  <g stroke="#ffffff" stroke-opacity="0.075" stroke-width="1">
+                    <line x1="0" y1="64" x2="480" y2="64" />
+                    <line x1="0" y1="128" x2="480" y2="128" />
+                    <line x1="0" y1="192" x2="480" y2="192" />
+                    <line x1="0" y1="256" x2="480" y2="256" />
+                    <line x1="96" y1="0" x2="96" y2="320" />
+                    <line x1="192" y1="0" x2="192" y2="320" />
+                    <line x1="288" y1="0" x2="288" y2="320" />
+                    <line x1="384" y1="0" x2="384" y2="320" />
+                  </g>
+                  <circle cx="342" cy="148" r="96" fill="none" stroke="#a9bcff" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 6" />
+                  <circle cx="342" cy="148" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.2" />
+                  <circle cx="342" cy="148" r="5" fill="#ffffff" />
+                  <text x="32" y="54" fill="#a9bcff" fill-opacity="0.85" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6">
+                    LIFE &amp; WORK // PLACEHOLDER
+                  </text>
+                  <text x="32" y="286" fill="#ffffff" fill-opacity="0.6" font-family="Noto Sans SC, sans-serif" font-size="13">
+                    个人生活照 / 工作瞬间预留位
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 04: 聊聊 · Contact Closer (inspired by kangkangpm.com) -->
+        <section class="ed-contact" aria-labelledby="talk-heading">
+          <div class="ed-container ed-contact-inner">
+            <div>
+              <p class="ed-kicker ed-kicker-light">04 / CONTACT · 联系我</p>
+              <h2 class="talk-title" id="talk-heading">聊聊</h2>
+              <p class="talk-sub">
+                无论你是想交流 AI 产品落地、探讨合作想法，还是随便打个招呼，欢迎直接写信给我。
+              </p>
+            </div>
+            <div class="talk-actions">
+              <a href="mailto:matinghao1@outlook.com" class="talk-email">
+                matinghao1@outlook.com <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="talk-copy-btn" data-copy-email>
+                复制邮箱
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Home Full Footer -->
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <div class="footer-brand">
+              <a href="#home" class="footer-logo" data-route="home" aria-label="返回首页">
+                <svg viewBox="0 0 96 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M0 30V1H8.4L15.4 16.4L22.4 1H30.8V30H23.2V14.2L17.4 26.8H13.4L7.6 14.2V30H0Z" fill="currentColor" />
+                  <path d="M35.5 8.1V1H61.5V8.1H52.5V30H44.5V8.1H35.5Z" fill="currentColor" />
+                  <path d="M66.2 30V1H74.2V11.8H85.2V1H93.2V30H85.2V19H74.2V30H66.2Z" fill="currentColor" />
+                </svg>
+              </a>
+              <p class="footer-title">马廷昊-持续进化的AIPM</p>
+              <p class="footer-desc">AI 不该停在概念里，而要真正落在业务中。</p>
+            </div>
+
+            <div class="footer-cols">
+              <div class="footer-col">
+                <p class="footer-label">导航 / MENU</p>
+                <ul>
+                  <li><a href="#home" data-route="home">01 首页</a></li>
+                  <li><a href="#writing" data-route="writing">02 文章</a></li>
+                  <li><a href="#projects" data-route="projects">03 项目</a></li>
+                  <li><a href="#about" data-route="about">04 关于我</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <p class="footer-label">联系 / CONTACT</p>
+                <ul>
+                  <li><a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 马廷昊-持续进化的AIPM</span>
+            <span>MATINGHAO.COM</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: 文章 (#writing) — 独立文章界面
+         =================================================================== -->
+    <section class="page-view" id="view-writing" data-view="writing" aria-labelledby="writing-heading" hidden>
+      <div class="writing-shell">
+        <div class="writing-grid">
+          <aside class="writing-side">
+            <div class="ph" id="writing-ph" aria-hidden="true">
+              <div class="ph-inner">
+                <svg class="ph-art" viewBox="0 0 440 236" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="artGlow" cx="76%" cy="32%" r="68%">
+                      <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.82" />
+                      <stop offset="46%" stop-color="#1b3a8a" stop-opacity="0.44" />
+                      <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="artGlow2" cx="22%" cy="84%" r="55%">
+                      <stop offset="0%" stop-color="#5a80ff" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="artSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#2f63ff" stop-opacity="0.04" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="440" height="236" fill="#0f1726" />
+                  <rect width="440" height="236" fill="url(#artGlow)" />
+                  <rect width="440" height="236" fill="url(#artGlow2)" />
+                  <g stroke="#ffffff" stroke-opacity="0.075" stroke-width="1">
+                    <line x1="0" y1="48" x2="440" y2="48" />
+                    <line x1="0" y1="96" x2="440" y2="96" />
+                    <line x1="0" y1="144" x2="440" y2="144" />
+                    <line x1="0" y1="192" x2="440" y2="192" />
+                    <line x1="88" y1="0" x2="88" y2="236" />
+                    <line x1="176" y1="0" x2="176" y2="236" />
+                    <line x1="264" y1="0" x2="264" y2="236" />
+                    <line x1="352" y1="0" x2="352" y2="236" />
+                  </g>
+                  <g fill="none" stroke-linecap="round">
+                    <circle cx="322" cy="118" r="146" stroke="#a9bcff" stroke-opacity="0.14" stroke-width="1" />
+                    <circle cx="322" cy="118" r="102" stroke="#5a80ff" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 6" />
+                    <circle cx="322" cy="118" r="58" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+                    <path d="M36 184 C132 162, 206 72, 322 118" stroke="#5a80ff" stroke-width="1.6" stroke-opacity="0.9" />
+                    <path d="M88 64 C174 44, 248 164, 384 96" stroke="#ffffff" stroke-width="1" stroke-opacity="0.45" />
+                  </g>
+                  <g transform="translate(36 42)">
+                    <rect x="0" y="0" width="136" height="84" rx="6" fill="url(#artSweep)" stroke="#ffffff" stroke-opacity="0.18" />
+                    <rect x="14" y="16" width="52" height="5" rx="2.5" fill="#5a80ff" />
+                    <rect x="14" y="30" width="102" height="4" rx="2" fill="#ffffff" fill-opacity="0.72" />
+                    <rect x="14" y="42" width="84" height="4" rx="2" fill="#ffffff" fill-opacity="0.4" />
+                    <rect x="14" y="54" width="66" height="4" rx="2" fill="#ffffff" fill-opacity="0.24" />
+                  </g>
+                  <circle cx="322" cy="118" r="5" fill="#ffffff" />
+                  <circle cx="322" cy="118" r="11" fill="#2f63ff" fill-opacity="0.45" />
+                  <circle cx="206" cy="112" r="3" fill="#a9bcff" />
+                  <circle cx="132" cy="154" r="2.5" fill="#ffffff" fill-opacity="0.8" />
+                  <text x="24" y="214" fill="#a9bcff" fill-opacity="0.78" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">
+                    WRITING ARCHIVE // 2026
+                  </text>
+                  <text x="416" y="214" text-anchor="end" fill="#ffffff" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">
+                    39.9°N 116.4°E
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <h2 class="writing-big" id="writing-heading">
+              <span class="ln ln-cn">记录思考</span>
+              <span class="ln ln-cn">拆解产品</span>
+              <span class="ln ln-cn">文章专栏</span>
+              <span class="ln ln-en">WRITING<span class="dot">.</span></span>
+            </h2>
+          </aside>
+
+          <div class="writing-main">
+            <div class="writing-intro">
+              <p>
+                在这里持续沉淀关于 AI 业务落地、大模型应用设计、评测与确定性交付以及独立开发的深度文章。
+              </p>
+              <p>
+                文章正文正在整理与撰写中，以下已预留好专栏结构与阅读弹窗，后续定稿即可直接填入发布。
+              </p>
+            </div>
+
+            <div class="writing-filters" id="writing-filters" role="tablist" aria-label="文章分类筛选"></div>
+
+            <ul class="articles" id="articles-list" aria-label="文章列表"></ul>
           </div>
         </div>
       </div>
+
+      <footer class="view-footer view-footer-light">
+        <div class="vf-inner">
+          <span>© 2026 马廷昊-持续进化的AIPM</span>
+          <a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a>
+        </div>
+      </footer>
     </section>
-  </div>
 
-  <!-- =====================================================================
-       TRANSITION: COBALT HORIZON GLOW ("Planet edge" scroll transition)
-       ===================================================================== -->
-  <div class="hz" id="hz" aria-hidden="true"></div>
-
-  <!-- =====================================================================
-       SECTION 2: PINNED EDITORIAL HEADER + ARTICLES / WRITING SLOTS
-       ===================================================================== -->
-  <section class="writing" id="writing" aria-labelledby="writing-heading">
-    <div class="pin">
-      <div class="ph" id="writing-ph" aria-hidden="true">
-        <div class="ph-inner">
-          <!-- Bespoke architectural cobalt/midnight artwork plate -->
-          <svg class="ph-art" viewBox="0 0 440 236" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="artGlow" cx="76%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.82" />
-                <stop offset="46%" stop-color="#1b3a8a" stop-opacity="0.44" />
-                <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
-              </radialGradient>
-              <radialGradient id="artGlow2" cx="22%" cy="84%" r="55%">
-                <stop offset="0%" stop-color="#5a80ff" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="artSweep" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
-                <stop offset="100%" stop-color="#2f63ff" stop-opacity="0.04" />
-              </linearGradient>
-            </defs>
-            <rect width="440" height="236" fill="#0f1726" />
-            <rect width="440" height="236" fill="url(#artGlow)" />
-            <rect width="440" height="236" fill="url(#artGlow2)" />
-
-            <!-- Fine architectural coordinate grid -->
-            <g stroke="#ffffff" stroke-opacity="0.075" stroke-width="1">
-              <line x1="0" y1="48" x2="440" y2="48" />
-              <line x1="0" y1="96" x2="440" y2="96" />
-              <line x1="0" y1="144" x2="440" y2="144" />
-              <line x1="0" y1="192" x2="440" y2="192" />
-              <line x1="88" y1="0" x2="88" y2="236" />
-              <line x1="176" y1="0" x2="176" y2="236" />
-              <line x1="264" y1="0" x2="264" y2="236" />
-              <line x1="352" y1="0" x2="352" y2="236" />
-            </g>
-
-            <!-- Concentric orbital arcs -->
-            <g fill="none" stroke-linecap="round">
-              <circle cx="322" cy="118" r="146" stroke="#a9bcff" stroke-opacity="0.14" stroke-width="1" />
-              <circle cx="322" cy="118" r="102" stroke="#5a80ff" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 6" />
-              <circle cx="322" cy="118" r="58" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
-              <path d="M36 184 C132 162, 206 72, 322 118" stroke="#5a80ff" stroke-width="1.6" stroke-opacity="0.9" />
-              <path d="M88 64 C174 44, 248 164, 384 96" stroke="#ffffff" stroke-width="1" stroke-opacity="0.45" />
-            </g>
-
-            <!-- Modular editorial cards silhouette -->
-            <g transform="translate(36 42)">
-              <rect x="0" y="0" width="136" height="84" rx="6" fill="url(#artSweep)" stroke="#ffffff" stroke-opacity="0.18" />
-              <rect x="14" y="16" width="52" height="5" rx="2.5" fill="#5a80ff" />
-              <rect x="14" y="30" width="102" height="4" rx="2" fill="#ffffff" fill-opacity="0.72" />
-              <rect x="14" y="42" width="84" height="4" rx="2" fill="#ffffff" fill-opacity="0.4" />
-              <rect x="14" y="54" width="66" height="4" rx="2" fill="#ffffff" fill-opacity="0.24" />
-            </g>
-
-            <!-- Luminous focal nodes -->
-            <circle cx="322" cy="118" r="5" fill="#ffffff" />
-            <circle cx="322" cy="118" r="11" fill="#2f63ff" fill-opacity="0.45" />
-            <circle cx="206" cy="112" r="3" fill="#a9bcff" />
-            <circle cx="132" cy="154" r="2.5" fill="#ffffff" fill-opacity="0.8" />
-
-            <!-- Micro mono telemetry labels -->
-            <text x="24" y="214" fill="#a9bcff" fill-opacity="0.78" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">
-              WRITING ARCHIVE // 2026
-            </text>
-            <text x="416" y="214" text-anchor="end" fill="#ffffff" fill-opacity="0.48" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">
-              39.9°N 116.4°E
-            </text>
-          </svg>
-        </div>
+    <!-- ===================================================================
+         VIEW 3: 项目 (#projects) — 独立 App 项目展示界面
+         =================================================================== -->
+    <section class="page-view" id="view-projects" data-view="projects" aria-labelledby="projects-heading" hidden>
+      <div class="projects-stage" id="projects-stage">
+        <canvas id="stage-canvas" aria-hidden="true"></canvas>
+        <div class="giant" id="giant-text" aria-hidden="true">APP PROJECTS</div>
       </div>
 
-      <h2 class="big" id="writing-heading">
-        <span class="ln ln-cn">记录思考</span>
-        <span class="ln ln-cn">拆解产品</span>
-        <span class="ln ln-cn">文章专栏</span>
-        <span class="ln ln-en">WRITING<span class="dot">.</span></span>
-      </h2>
-    </div>
-
-    <div class="col">
-      <div class="intro" id="writing-intro">
-        <p>
-          在这里持续记录关于 AI 产品方法论、大模型应用落地、交互范式演进与独立开发的深度文章。
-        </p>
-        <p>
-          文章内容正在筹备整理中，下方已先搭好结构与预留位；后续定稿即可直接填入并开启站内阅读体验。
-        </p>
-        <div class="ilinks">
-          <a href="#apps">查看 App 项目</a>
-          <a href="#top">返回地球首页</a>
-        </div>
-      </div>
-
-      <ul class="articles" id="articles-list" aria-label="文章列表">
-        <!-- Populated from content.js -->
-      </ul>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTION 3: APPS HORIZONTAL SCROLL SCENE (3D Stage + Giant Letters + Cards)
-       ===================================================================== -->
-  <section class="track" id="apps" aria-label="独立 App 项目展示">
-    <div class="scene" id="apps-scene">
-      <!-- Scroll-scrubbed pure-code 3D spatial App rig + rising #111 ground band -->
-      <canvas id="stage-canvas" aria-hidden="true"></canvas>
-
-      <!-- Giant sliding letters layered behind the dark centerpiece via darken blend -->
-      <div class="giant" id="giant-text" aria-hidden="true">APP PROJECTS</div>
-
-      <!-- Smooth scroll-velocity readout -->
-      <div class="speed" id="speed-readout" aria-hidden="true">00 KM/H</div>
-
-      <!-- Dark lower band holding the horizontal strip + cards + bottom pill -->
-      <div class="band" id="apps-band">
-        <div class="strip" id="apps-strip">
-          <div class="slead">
-            <h2 class="shl">
+      <div class="projects-band">
+        <div class="projects-inner">
+          <div class="projects-lead">
+            <h2 class="projects-hl" id="projects-heading">
               <span>从零到一</span>
               <span>亲手打造的</span>
               <span class="cobalt">独立 APP 项目</span>
             </h2>
-            <div class="slead-copy">
+            <div class="projects-copy">
               <p>
-                作为 AI 产品经理，我相信最好的产品直觉来自亲手把想法做成真实可用的工具。
+                作为持续进化的 AIPM，我相信最好的产品直觉来自亲手把想法做成真实可用的工具。
               </p>
               <p>
                 以下项目位已为即将上线的独立 App 预留——涵盖 iOS、macOS 与 AI Web 应用，后续持续更新。
@@ -220,58 +430,133 @@
             </div>
           </div>
 
-          <!-- App cards populated dynamically from content.js -->
-          <div class="cards-wrap" id="apps-cards"></div>
+          <div class="projects-grid" id="apps-cards"></div>
         </div>
-
-        <a href="#contact" class="spill" id="apps-pill">MORE &amp; CONTACT ↓</a>
       </div>
-    </div>
-  </section>
+
+      <footer class="view-footer view-footer-dark">
+        <div class="vf-inner">
+          <span>© 2026 马廷昊-持续进化的AIPM</span>
+          <a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: 关于我 (#about) — 独立关于我框架界面
+         =================================================================== -->
+    <section class="page-view" id="view-about" data-view="about" aria-labelledby="about-heading" hidden>
+      <div class="about-shell">
+        <div class="about-inner">
+          <header class="about-head">
+            <p class="about-over">ABOUT ME · 关于我</p>
+            <h2 class="about-title" id="about-heading">
+              <span>马廷昊-持续进化的AIPM</span>
+              <span class="about-en">ABOUT<span class="dot">.</span></span>
+            </h2>
+          </header>
+
+          <div class="about-grid">
+            <aside class="about-side">
+              <div class="about-avatar" aria-hidden="true">
+                <svg viewBox="0 0 320 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="aboutGlow" cx="72%" cy="28%" r="70%">
+                      <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.72" />
+                      <stop offset="55%" stop-color="#172c66" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="320" height="360" fill="#0f1726" />
+                  <rect width="320" height="360" fill="url(#aboutGlow)" />
+                  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+                    <line x1="0" y1="72" x2="320" y2="72" />
+                    <line x1="0" y1="144" x2="320" y2="144" />
+                    <line x1="0" y1="216" x2="320" y2="216" />
+                    <line x1="0" y1="288" x2="320" y2="288" />
+                    <line x1="80" y1="0" x2="80" y2="360" />
+                    <line x1="160" y1="0" x2="160" y2="360" />
+                    <line x1="240" y1="0" x2="240" y2="360" />
+                  </g>
+                  <circle cx="160" cy="146" r="46" fill="none" stroke="#a9bcff" stroke-opacity="0.45" stroke-width="1.4" />
+                  <circle cx="160" cy="136" r="18" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.4" />
+                  <path d="M126 184 C132 162, 188 162, 194 184" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />
+                  <text x="160" y="238" text-anchor="middle" fill="#a9bcff" fill-opacity="0.82" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6">
+                    PORTRAIT SLOT
+                  </text>
+                  <text x="160" y="258" text-anchor="middle" fill="#ffffff" fill-opacity="0.52" font-family="Noto Sans SC, sans-serif" font-size="12">
+                    个人头像 / 照片预留位
+                  </text>
+                </svg>
+              </div>
+
+              <dl class="about-facts">
+                <div>
+                  <dt>NAME</dt>
+                  <dd>马廷昊</dd>
+                </div>
+                <div>
+                  <dt>ROLE</dt>
+                  <dd>持续进化的 AIPM</dd>
+                </div>
+                <div>
+                  <dt>EMAIL</dt>
+                  <dd><a href="mailto:matinghao1@outlook.com" class="fact-link">matinghao1@outlook.com</a></dd>
+                </div>
+                <div>
+                  <dt>LOCATION</dt>
+                  <dd id="about-location">待补充城市</dd>
+                </div>
+                <div>
+                  <dt>STATUS</dt>
+                  <dd id="about-status">持续进化 · 构建中</dd>
+                </div>
+              </dl>
+            </aside>
+
+            <div class="about-main">
+              <div class="about-block">
+                <p class="about-kicker">01 / BIO · 个人简介</p>
+                <div class="about-bio" id="about-bio"></div>
+              </div>
+
+              <div class="about-block">
+                <p class="about-kicker">02 / FOCUS · 关注方向</p>
+                <ul class="about-tags" id="about-tags"></ul>
+              </div>
+
+              <div class="about-block">
+                <p class="about-kicker">03 / EXPERIENCE · 经历与足迹</p>
+                <ul class="about-timeline" id="about-timeline"></ul>
+              </div>
+
+              <div class="about-block">
+                <p class="about-kicker">04 / CONTACT · 联系邮箱</p>
+                <div class="about-connect">
+                  <a href="mailto:matinghao1@outlook.com" class="contact-pill is-primary">
+                    EMAIL · matinghao1@outlook.com ↗
+                  </a>
+                  <button type="button" class="contact-pill" data-copy-email>
+                    复制邮箱
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="view-footer view-footer-light">
+        <div class="vf-inner">
+          <span>© 2026 马廷昊-持续进化的AIPM</span>
+          <a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a>
+        </div>
+      </footer>
+    </section>
+  </main>
 
   <!-- =====================================================================
-       FOOTER: MINIMAL CLOSING & CONTACT
-       ===================================================================== -->
-  <footer class="site-footer" id="contact">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="#top" class="footer-logo" aria-label="返回顶部">
-          <svg viewBox="0 0 96 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M0 30V1H8.4L15.4 16.4L22.4 1H30.8V30H23.2V14.2L17.4 26.8H13.4L7.6 14.2V30H0Z" fill="currentColor" />
-            <path d="M35.5 8.1V1H61.5V8.1H52.5V30H44.5V8.1H35.5Z" fill="currentColor" />
-            <path d="M66.2 30V1H74.2V11.8H85.2V1H93.2V30H85.2V19H74.2V30H66.2Z" fill="currentColor" />
-          </svg>
-        </a>
-        <p class="footer-title">马廷昊 · AI 产品经理</p>
-        <p class="footer-desc">记录产品思考，持续创造 AI 时代的独立作品。</p>
-      </div>
-
-      <div class="footer-cols">
-        <div class="footer-col">
-          <p class="footer-label">NAVIGATION</p>
-          <ul>
-            <li><a href="#top">首页 · HOME</a></li>
-            <li><a href="#writing">文章专栏 · WRITING</a></li>
-            <li><a href="#apps">App 项目 · APPS</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-label">CONNECT</p>
-          <ul id="footer-contacts">
-            <!-- Populated from content.js -->
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 马廷昊</span>
-      <span>MATINGHAO.COM · DESIGNED FOR WRITING &amp; APPS</span>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       DETAIL MODAL / READER DRAWER (for Articles & App Projects)
+       DETAIL MODAL / READER DRAWER (Articles & App Projects)
        ===================================================================== -->
   <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet" id="modal-sheet">
