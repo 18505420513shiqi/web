@@ -1524,6 +1524,52 @@ body.is-reading .topbar {
   gap: 6px;
 }
 
+.page-ellipsis {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted2);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-gap {
+  position: relative;
+  display: inline-flex;
+}
+
+.page-gap-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  white-space: nowrap;
+}
+
+.page-gap-menu[hidden] {
+  display: none;
+}
+
+.page-ellipsis[aria-expanded="true"],
+.page-ellipsis:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+  background: var(--wash);
+}
+
 .page-btn {
   display: inline-flex;
   align-items: center;

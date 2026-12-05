@@ -314,7 +314,7 @@
   // =========================================================================
   let activeArticleCategory = "ALL";
   let activeArticlePage = 1;
-  const ARTICLES_PER_PAGE = 3;
+  const ARTICLES_PER_PAGE = 6;
 
   function renderPrinciples() {
     const grid = document.getElementById("principles-grid");
@@ -529,7 +529,81 @@
 
     const numsWrap = document.createElement("div");
     numsWrap.className = "page-nums";
+    // 页码折叠：只显示首页、尾页、当前页及其上一页和下一页；
+    // 被折叠的页收进 …，点开后弹出小菜单让人选页
+    const pageList = [];
     for (let p = 1; p <= totalPages; p++) {
+      const show = p === 1 || p === totalPages || Math.abs(p - activeArticlePage) <= 1;
+      if (show) {
+        pageList.push(p);
+      } else if (typeof pageList[pageList.length - 1] === "number") {
+        pageList.push({ hidden: [p] });
+      } else {
+        pageList[pageList.length - 1].hidden.push(p);
+      }
+    }
+    const goToPage = (p) => {
+      if (p !== activeArticlePage) {
+        activeArticlePage = p;
+        renderArticles();
+        scrollToWritingTop();
+      }
+    };
+    for (const p of pageList) {
+      if (typeof p === "object") {
+        const gapWrap = document.createElement("span");
+        gapWrap.className = "page-gap";
+        const gap = document.createElement("button");
+        gap.type = "button";
+        gap.className = "page-ellipsis";
+        gap.textContent = "…";
+        gap.setAttribute("aria-haspopup", "true");
+        gap.setAttribute("aria-expanded", "false");
+        gap.setAttribute("aria-label", `选择第 ${p.hidden[0]}–${p.hidden[p.hidden.length - 1]} 页`);
+        const menu = document.createElement("div");
+        menu.className = "page-gap-menu";
+        menu.hidden = true;
+        p.hidden.forEach((hp) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "page-btn page-num-btn";
+          item.textContent = String(hp);
+          item.setAttribute("aria-label", `第 ${hp} 页`);
+          item.addEventListener("click", () => goToPage(hp));
+          menu.appendChild(item);
+        });
+        const closeMenu = () => {
+          menu.hidden = true;
+          gap.setAttribute("aria-expanded", "false");
+          document.removeEventListener("click", onDocClick);
+          document.removeEventListener("keydown", onKey);
+        };
+        const onDocClick = (e) => {
+          if (!gapWrap.contains(e.target)) closeMenu();
+        };
+        const onKey = (e) => {
+          if (e.key === "Escape") {
+            closeMenu();
+            gap.focus();
+          }
+        };
+        gap.addEventListener("click", () => {
+          if (menu.hidden) {
+            menu.hidden = false;
+            gap.setAttribute("aria-expanded", "true");
+            setTimeout(() => {
+              document.addEventListener("click", onDocClick);
+              document.addEventListener("keydown", onKey);
+            });
+          } else {
+            closeMenu();
+          }
+        });
+        gapWrap.appendChild(gap);
+        gapWrap.appendChild(menu);
+        numsWrap.appendChild(gapWrap);
+        continue;
+      }
       const pBtn = document.createElement("button");
       pBtn.type = "button";
       pBtn.className = `page-btn page-num-btn ${p === activeArticlePage ? "is-active" : ""}`;
