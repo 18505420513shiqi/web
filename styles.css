@@ -1028,14 +1028,18 @@ body.is-reading .topbar {
   overflow: hidden;
 }
 
-.work-cover svg {
+.work-cover svg,
+.work-cover img {
   display: block;
+  object-fit: cover;
+  object-position: top center;
   width: 100%;
   height: 100%;
   transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
 
-.work-card:hover .work-cover svg {
+.work-card:hover .work-cover svg,
+.work-card:hover .work-cover img {
   transform: scale(1.04);
 }
 
@@ -2030,6 +2034,26 @@ body.is-reading .topbar {
 }
 .app-card:hover::before, .app-card:focus-visible::before { transform: scaleX(1); }
 
+.app-cover {
+  display: block;
+  margin: -12px -12px 24px;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f1726;
+}
+.app-cover img,
+.app-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.app-card:hover .app-cover img, .app-card:hover .app-cover svg,
+.app-card:focus-visible .app-cover img, .app-card:focus-visible .app-cover svg { transform: scale(1.03); }
 .app-card-top {
   display: flex;
   align-items: center;
@@ -2191,7 +2215,8 @@ body.is-reading .topbar {
   box-shadow: 0 22px 60px rgba(11, 16, 29, 0.12);
 }
 
-.project-hero-visual svg {
+.project-hero-visual svg,
+.project-hero-visual img {
   display: block;
   width: 100%;
   height: auto;

@@ -64,6 +64,14 @@
   };
 
   const ICON_SVGS = {
+    doc:
+      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.5H22.5L29 11V33.5H10Z"/><path d="M22.5 4.5V11H29"/><line x1="14" y1="17" x2="25" y2="17"/><line x1="14" y1="22" x2="25" y2="22"/><line x1="14" y1="27" x2="21" y2="27"/></svg>',
+    tree:
+      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="15.5" width="10" height="7" rx="2"/><rect x="24" y="5.5" width="10" height="7" rx="2"/><rect x="24" y="15.5" width="10" height="7" rx="2"/><rect x="24" y="25.5" width="10" height="7" rx="2"/><path d="M14 19H18.5M18.5 9V29M18.5 9H24M18.5 19H24M18.5 29H24"/></svg>',
+    pen:
+      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25.5 5.5L32.5 12.5L15 30L6.5 31.5L8 23Z"/><line x1="21.5" y1="9.5" x2="28.5" y2="16.5"/><line x1="17" y1="33" x2="32" y2="33"/></svg>',
+    db:
+      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="19" cy="9" rx="11" ry="4"/><path d="M8 9V29C8 31.2 12.9 33 19 33S30 31.2 30 29V9"/><path d="M8 19C8 21.2 12.9 23 19 23S30 21.2 30 19"/></svg>',
     film:
       '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="29" height="23" rx="3.2"/><line x1="11" y1="7.5" x2="11" y2="30.5"/><line x1="27" y1="7.5" x2="27" y2="30.5"/><line x1="4.5" y1="14.5" x2="11" y2="14.5"/><line x1="4.5" y1="23.5" x2="11" y2="23.5"/><line x1="27" y1="14.5" x2="33.5" y2="14.5"/><line x1="27" y1="23.5" x2="33.5" y2="23.5"/><polygon points="17,15 23,19 17,23" fill="currentColor" stroke="none"/></svg>',
     phone:
@@ -78,29 +86,29 @@
       '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="13.5"/><polygon points="24.2,13.8 21.2,21.2 13.8,24.2 16.8,16.8"/><circle cx="19" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>',
   };
 
-  function makeAutoClipCoverSvg(wide = false) {
+  function makeAutoClipCoverSvg(wide = false, sfx = "") {
     if (wide) {
       return `
         <svg viewBox="0 0 1120 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自动化剪辑流水线概念视觉图">
           <defs>
-            <radialGradient id="acHeroGlow1" cx="76%" cy="28%" r="65%">
+            <radialGradient id="acHeroGlow1${sfx}" cx="76%" cy="28%" r="65%">
               <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.72"/>
               <stop offset="48%" stop-color="#173078" stop-opacity="0.34"/>
               <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
             </radialGradient>
-            <radialGradient id="acHeroGlow2" cx="22%" cy="82%" r="52%">
+            <radialGradient id="acHeroGlow2${sfx}" cx="22%" cy="82%" r="52%">
               <stop offset="0%" stop-color="#e9b949" stop-opacity="0.22"/>
               <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="acGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="acGoldLine${sfx}" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#e9b949" stop-opacity="0"/>
               <stop offset="50%" stop-color="#e9b949" stop-opacity="0.95"/>
               <stop offset="100%" stop-color="#e9b949" stop-opacity="0"/>
             </linearGradient>
           </defs>
           <rect width="1120" height="460" fill="#0b101d"/>
-          <rect width="1120" height="460" fill="url(#acHeroGlow1)"/>
-          <rect width="1120" height="460" fill="url(#acHeroGlow2)"/>
+          <rect width="1120" height="460" fill="url(#acHeroGlow1${sfx})"/>
+          <rect width="1120" height="460" fill="url(#acHeroGlow2${sfx})"/>
           <g stroke="#ffffff" stroke-opacity="0.055" stroke-width="1">
             <line x1="0" y1="92" x2="1120" y2="92"/><line x1="0" y1="184" x2="1120" y2="184"/>
             <line x1="0" y1="276" x2="1120" y2="276"/><line x1="0" y1="368" x2="1120" y2="368"/>
@@ -159,7 +167,7 @@
             <text x="106" y="96" text-anchor="middle" fill="#e9b949" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="18">上线后没人用</text>
             <text x="106" y="114" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="2">WHY AI FEATURES FAIL</text>
             <!-- Gold Hairline Top -->
-            <rect x="20" y="130" width="172" height="2" fill="url(#acGoldLine)"/>
+            <rect x="20" y="130" width="172" height="2" fill="url(#acGoldLine${sfx})"/>
             <!-- Video Window -->
             <rect x="14" y="132" width="184" height="106" fill="#17233d"/>
             <circle cx="106" cy="176" r="24" fill="rgba(47,99,255,0.3)" stroke="#6f95ff" stroke-width="1.2"/>
@@ -167,7 +175,7 @@
             <rect x="26" y="216" width="160" height="4" rx="2" fill="rgba(255,255,255,0.16)"/>
             <rect x="26" y="216" width="96" height="4" rx="2" fill="#2f63ff"/>
             <!-- Gold Hairline Bottom -->
-            <rect x="20" y="238" width="172" height="2" fill="url(#acGoldLine)"/>
+            <rect x="20" y="238" width="172" height="2" fill="url(#acGoldLine${sfx})"/>
             <!-- Key Quote Card -->
             <line x1="56" y1="264" x2="78" y2="264" stroke="#e9b949" stroke-width="1.4"/>
             <text x="106" y="268" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Noto Sans SC, sans-serif" font-size="9.5">划重点</text>
@@ -219,14 +227,14 @@
     return `
       <svg viewBox="0 0 600 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="acCardGlow" cx="72%" cy="28%" r="70%">
+          <radialGradient id="acCardGlow${sfx}" cx="72%" cy="28%" r="70%">
             <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.82"/>
             <stop offset="52%" stop-color="#193377" stop-opacity="0.36"/>
             <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <rect width="600" height="375" fill="#0b101d"/>
-        <rect width="600" height="375" fill="url(#acCardGlow)"/>
+        <rect width="600" height="375" fill="url(#acCardGlow${sfx})"/>
         <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
           <line x1="0" y1="75" x2="600" y2="75"/><line x1="0" y1="150" x2="600" y2="150"/>
           <line x1="0" y1="225" x2="600" y2="225"/><line x1="0" y1="300" x2="600" y2="300"/>
@@ -415,7 +423,11 @@
         const name = app.title || (Array.isArray(app.titleLines) ? app.titleLines.join(" · ") : app.code);
         const isLive = app.status === "published";
         btn.innerHTML = `
-          <div class="work-cover">${makeWorkCoverSvg(idx, app.code || `APP 0${idx + 1}`, app)}</div>
+          <div class="work-cover">${
+            app.cover
+              ? `<img src="${escapeHtml(app.cover)}" alt="${escapeHtml(name)} 界面截图" loading="lazy" />`
+              : makeWorkCoverSvg(idx, app.code || `APP 0${idx + 1}`, app)
+          }</div>
           <div class="work-body">
             <div class="work-meta">
               <span>${escapeHtml(app.platform || "APP")}</span>
@@ -696,15 +708,22 @@
     if (!container || !Array.isArray(CONTENT.apps)) return;
     container.innerHTML = "";
 
-    CONTENT.apps.forEach((app) => {
+    CONTENT.apps.forEach((app, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
       const isLive = app.status === "published";
+      const coverHtml = app.cover
+        ? `<img src="${escapeHtml(app.cover)}" alt="" loading="lazy" />`
+        : app.id === "auto-clip"
+          ? makeAutoClipCoverSvg(false, "-grid")
+          : makeWorkCoverSvg(100 + i, app.code, app);
       btn.className = `app-card ${isLive ? "is-live" : ""}`;
       const iconSvg = ICON_SVGS[app.icon] || ICON_SVGS.phone;
       const lines = Array.isArray(app.titleLines) ? app.titleLines : [app.code || "APP", app.title || ""];
-      const liveBadge = isLive ? '<span class="app-live-badge"><i aria-hidden="true"></i>可交互体验</span>' : "";
+      const badgeText = app.badge !== undefined ? app.badge : isLive ? "可交互体验" : "";
+      const liveBadge = badgeText ? `<span class="app-live-badge"><i aria-hidden="true"></i>${escapeHtml(badgeText)}</span>` : "";
       btn.innerHTML = `
+        <span class="app-cover" aria-hidden="true">${coverHtml}</span>
         <span class="app-card-top">
           <span class="app-icon" aria-hidden="true">${iconSvg}</span>
           ${liveBadge}
@@ -1109,7 +1128,7 @@
         ? `<button type="button" class="btn btn-fill" id="project-jump-demo">进入交互功能展示台 ↓</button>`
         : "";
       const extBtn = app.url
-        ? `<a href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-out">访问外部链接 ↗</a>`
+        ? `<a href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-out">${escapeHtml(app.urlLabel || "访问外部链接")} ↗</a>`
         : `<a href="mailto:matinghao1@outlook.com" class="btn btn-out">交流方案 ↗</a>`;
       projectActionsEl.innerHTML = `${demoBtn}${extBtn}`;
       const jumpBtn = document.getElementById("project-jump-demo");
@@ -1121,7 +1140,11 @@
       }
     }
     if (projectHeroEl) {
-      projectHeroEl.innerHTML = app.id === "auto-clip" ? makeAutoClipCoverSvg(true) : makeWorkCoverSvg(0, app.code, app);
+      projectHeroEl.innerHTML = app.cover
+        ? `<img src="${escapeHtml(app.cover)}" alt="${escapeHtml(displayTitle)} 界面截图" />`
+        : app.id === "auto-clip"
+          ? makeAutoClipCoverSvg(true)
+          : makeWorkCoverSvg(0, app.code, app);
     }
     if (projectMetricsEl) {
       const metrics = Array.isArray(detail.metrics) ? detail.metrics : [];
@@ -1146,18 +1169,20 @@
       }
     }
     if (projectBodyEl) {
+      const sec = detail.sections || {};
+      const secText = (key, field, fallback) => escapeHtml((sec[key] && sec[key][field]) || fallback);
       const leadHtml = Array.isArray(detail.leadParagraphs) && detail.leadParagraphs.length
         ? `<section class="project-ed-block project-lead-prose">
-             <p class="ed-kicker">01 / OVERVIEW · 项目定位</p>
-             <h2 class="project-section-title">为什么做这套自动化剪辑流水线</h2>
+             <p class="ed-kicker">${secText("lead", "kicker", "01 / OVERVIEW · 项目定位")}</p>
+             <h2 class="project-section-title">${secText("lead", "title", "为什么做这套自动化剪辑流水线")}</h2>
              <div class="project-lead-copy">${detail.leadParagraphs.map((p) => `<p>${formatInlineMarkdown(p)}</p>`).join("")}</div>
            </section>`
         : "";
 
       const featuresHtml = Array.isArray(detail.features) && detail.features.length
         ? `<section class="project-ed-block">
-             <p class="ed-kicker">02 / CAPABILITIES · 核心功能模块</p>
-             <h2 class="project-section-title">从原始录屏到数据复盘的完整闭环</h2>
+             <p class="ed-kicker">${secText("features", "kicker", "02 / CAPABILITIES · 核心功能模块")}</p>
+             <h2 class="project-section-title">${secText("features", "title", "从原始录屏到数据复盘的完整闭环")}</h2>
              <div class="project-features-grid">
                ${detail.features
                  .map(
@@ -1175,8 +1200,8 @@
 
       const boundariesHtml = Array.isArray(detail.boundaries) && detail.boundaries.length
         ? `<section class="project-ed-block">
-             <p class="ed-kicker">03 / DESIGN PRINCIPLES · 人机协作与风控设计</p>
-             <h2 class="project-section-title">把确定性交给系统，把判断权留给人</h2>
+             <p class="ed-kicker">${secText("boundaries", "kicker", "03 / DESIGN PRINCIPLES · 人机协作与风控设计")}</p>
+             <h2 class="project-section-title">${secText("boundaries", "title", "把确定性交给系统，把判断权留给人")}</h2>
              <div class="project-boundaries-grid">
                ${detail.boundaries
                  .map(

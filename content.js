@@ -4491,76 +4491,389 @@ window.SITE_CONTENT = {
       }
     },
     {
-      "id": "app-02",
-      "code": "APP 02",
-      "status": "coming-soon",
-      "platform": "AI TOOL · 预留槽位",
-      "icon": "spark",
+      "id": "zhijian-mindmap",
+      "index": "02",
+      "code": "PROJECT 02",
+      "status": "published",
+      "year": "2026",
+      "date": "2026.09.08",
+      "category": "PROJECT / TOOL · 项目与工具",
+      "platform": "WRITING TOOL · 在线可用",
+      "icon": "tree",
+      "title": "枝间 · Markdown 思维导图",
       "titleLines": [
-        "APP 02",
-        "AI 应用预留"
+        "ZHIJIAN MINDMAP",
+        "枝间 · Markdown 思维导图"
       ],
-      "summary": "预留给结合大模型能力的智能工具或 Agent 应用，聚焦高频真实痛点与稳定输出。",
-      "url": "",
-      "cta": "筹备中",
-      "highlights": [
-        "面向具体业务场景打磨的 AI 原生交互与工作流",
-        "上线后即可一键更新介绍与在线访问入口"
-      ]
+      "cover": "assets/projects/zhijian-mindmap/cover.png",
+      "summary": "把 Markdown 的标题和列表变成思维导图。边写边看结构，支持文件导入、缩放折叠，以及 Markdown 和离线交互式 HTML 导出。",
+      "tags": [
+        "Markdown",
+        "思维导图",
+        "写作工具"
+      ],
+      "url": "https://zhijian-mindmap.vercel.app/",
+      "urlLabel": "去用一下",
+      "cta": "查看项目",
+      "hasDetailPage": true,
+      "detail": {
+        "subtitle": "左边写 Markdown，右边实时长出思维导图：用最熟悉的写作方式整理结构，不用一个个拖节点。",
+        "leadParagraphs": [
+          "写方案、拆需求、做读书笔记时，脑子里的结构往往先以标题和列表的形式写出来。但传统思维导图工具要求一个节点一个节点地拖、点、改，写的速度跟不上想的速度。",
+          "「枝间」反过来做：**内容只用 Markdown 写**，导图由标题层级和列表自动生成。写作和看结构在同一屏完成，写完还能导出成文件带走。"
+        ],
+        "metrics": [
+          {
+            "value": "0 安装",
+            "label": "打开浏览器即用"
+          },
+          {
+            "value": "2 MB",
+            "label": "单文件导入上限"
+          },
+          {
+            "value": "2 种导出",
+            "label": "Markdown · 离线交互 HTML"
+          }
+        ],
+        "sections": {
+          "lead": {
+            "title": "为什么用 Markdown 来画思维导图"
+          },
+          "features": {
+            "title": "从一段文字到一张可交互的导图"
+          },
+          "boundaries": {
+            "kicker": "03 / NOTES · 使用说明",
+            "title": "轻量、本地、即开即用"
+          }
+        },
+        "features": [
+          {
+            "step": "01",
+            "name": "标题和列表自动成图",
+            "desc": "按 Markdown 的标题层级与列表缩进自动生成分支，左侧边写，右侧导图同步更新。"
+          },
+          {
+            "step": "02",
+            "name": "文件导入",
+            "desc": "支持导入 .md、.markdown、.txt 文件（单个不超过 2 MB），已有笔记直接变成导图。"
+          },
+          {
+            "step": "03",
+            "name": "缩放、拖动与折叠",
+            "desc": "导图可自由缩放和拖动，分支可以折叠展开，结构再大也能聚焦当前关心的部分。"
+          },
+          {
+            "step": "04",
+            "name": "Markdown 与离线 HTML 导出",
+            "desc": "既能导出 Markdown 原文继续编辑，也能导出可离线打开、可交互的 HTML 导图，发给别人直接看。"
+          }
+        ],
+        "boundaries": [
+          {
+            "tag": "QUICK START",
+            "title": "内置示例，打开就能上手",
+            "text": "首次打开自带一份示例内容，改几行就能看到导图如何随文字变化。"
+          },
+          {
+            "tag": "LOCAL DRAFT",
+            "title": "草稿只存在当前浏览器",
+            "text": "内容保存在本地浏览器中；换设备或清理浏览器数据前，记得先导出。"
+          },
+          {
+            "tag": "SCOPE",
+            "title": "当前版本的边界",
+            "text": "暂不支持导出 PDF / PNG，也不支持远程图片和公式，专注把文字结构这件事做好。"
+          }
+        ]
+      }
     },
     {
-      "id": "app-03",
-      "code": "APP 03",
-      "status": "coming-soon",
-      "platform": "MACOS · 预留槽位",
-      "icon": "window",
+      "id": "product-doc-assistant",
+      "index": "03",
+      "code": "PROJECT 03",
+      "status": "published",
+      "year": "2026",
+      "date": "2026.09.07",
+      "category": "PROJECT / TOOL · 项目与工具",
+      "platform": "AI TOOL · 在线可用",
+      "icon": "doc",
+      "title": "产品文档助手",
       "titleLines": [
-        "APP 03",
-        "效率工具预留"
+        "PRODUCT DOC",
+        "产品文档助手"
       ],
-      "summary": "预留给桌面端或跨平台效率小工具，用克制的设计解决日常创作与信息处理中的繁琐环节。",
-      "url": "",
-      "cta": "规划中",
-      "highlights": [
-        "轻量、快速、无多余干扰的界面设计",
-        "后续可直接放上版本记录与体验入口"
-      ]
+      "cover": "assets/projects/product-doc-assistant/cover.png",
+      "summary": "把需求讨论和产品文档放在同一个工作区：先梳理想法，再整理PRD，边聊边改，也能直接编辑和导出Markdown。",
+      "tags": [
+        "Vibe Coding",
+        "产品文档",
+        "AI工具"
+      ],
+      "url": "https://product-doc-assistant.vercel.app/",
+      "urlLabel": "去用一下",
+      "cta": "查看项目",
+      "hasDetailPage": true,
+      "detail": {
+        "subtitle": "左边和 AI 聊需求，右边同步沉淀成 PRD：把“想清楚”和“写下来”放进同一个工作区。",
+        "leadParagraphs": [
+          "写 PRD 最费劲的往往不是排版，而是前面的思考：需求在群聊、会议和脑子里来回打转，等真正动笔时，很多讨论细节已经散了。",
+          "「产品文档助手」把**讨论**和**文档**放在同一屏：先和 AI 把想法聊清楚，再整理成结构化的 PRD；文档随时可以直接编辑，也能导出 Markdown 带走。"
+        ],
+        "metrics": [
+          {
+            "value": "双栏",
+            "label": "左边讨论 · 右边文档"
+          },
+          {
+            "value": "自带 Key",
+            "label": "密钥只保存在内存中"
+          },
+          {
+            "value": "Markdown",
+            "label": "阅读、编辑与导出"
+          }
+        ],
+        "sections": {
+          "lead": {
+            "title": "为什么把讨论和文档放在一起"
+          },
+          "features": {
+            "title": "从一段对话到一份可交付的 PRD"
+          },
+          "boundaries": {
+            "kicker": "03 / NOTES · 使用说明",
+            "title": "模型、密钥和文档都由你掌控"
+          }
+        },
+        "features": [
+          {
+            "step": "01",
+            "name": "先梳理想法",
+            "desc": "在左侧对话区和 AI 聊需求背景与目标，先把想法理清楚，而不是一上来就套模板。"
+          },
+          {
+            "step": "02",
+            "name": "整理成 PRD",
+            "desc": "讨论成熟后整理成结构化的产品文档，右侧同步呈现，边聊边改。"
+          },
+          {
+            "step": "03",
+            "name": "Markdown 阅读与编辑",
+            "desc": "文档以 Markdown 呈现，可以直接在右侧阅读和手动修改，AI 与人一起完成一份文档。"
+          },
+          {
+            "step": "04",
+            "name": "导出带走",
+            "desc": "写好的文档可导出为 Markdown，方便放进自己的知识库或协作工具。"
+          }
+        ],
+        "boundaries": [
+          {
+            "tag": "BRING YOUR OWN KEY",
+            "title": "使用自己的模型和 API Key",
+            "text": "自行选择模型服务商并填入 API Key，密钥只保存在内存中；调用模型可能产生服务商的费用。"
+          },
+          {
+            "tag": "LOCAL STORAGE",
+            "title": "对话和文档保存在浏览器",
+            "text": "对话与文档都保存在当前浏览器中，暂不支持跨设备同步，重要内容记得及时导出。"
+          }
+        ]
+      }
     },
     {
-      "id": "app-04",
-      "code": "APP 04",
-      "status": "coming-soon",
-      "platform": "WEB / LAB · 预留槽位",
-      "icon": "wave",
+      "id": "zhijian",
+      "index": "04",
+      "code": "PROJECT 04",
+      "status": "published",
+      "year": "2026",
+      "date": "2026.09.05",
+      "category": "PROJECT / TOOL · 项目与工具",
+      "platform": "WRITING TOOL · 在线可用",
+      "icon": "pen",
+      "title": "纸间 · 公众号排版",
       "titleLines": [
-        "APP 04",
-        "交互实验预留"
+        "ZHIJIAN",
+        "纸间 · 公众号排版"
       ],
-      "summary": "预留给轻量 Web 应用、多模态小实验或有趣的概念验证 Demo，随时可以打开试玩。",
-      "url": "",
-      "cta": "孵化中",
-      "highlights": [
-        "快速验证新奇交互与模型能力边界的实验场",
-        "支持直接外链到线上 Demo 页面"
-      ]
+      "cover": "assets/projects/zhijian/cover.png",
+      "summary": "一个轻量的公众号排版工具。支持 Markdown 编辑、实时预览和样式调整，排好后直接复制到公众号。",
+      "tags": [
+        "Vibe Coding",
+        "公众号排版",
+        "写作工具"
+      ],
+      "url": "https://zhijian-zeta.vercel.app/",
+      "urlLabel": "去用一下",
+      "cta": "查看项目",
+      "hasDetailPage": true,
+      "detail": {
+        "subtitle": "用 Markdown 写，实时看到公众号里的样子，排好后直接复制进公众号后台。",
+        "leadParagraphs": [
+          "在公众号后台直接排版，调字号、改间距、对齐引用块，往往比写文章本身还累；换一篇文章又得从头再来一遍。",
+          "「纸间」让写作回到纯文本：**用 Markdown 专心写内容，样式交给模板**。右侧实时预览最终效果，满意后复制粘贴即可，不用安装、也不用注册。"
+        ],
+        "metrics": [
+          {
+            "value": "0 安装",
+            "label": "免注册，打开即用"
+          },
+          {
+            "value": "实时",
+            "label": "所见即所得预览"
+          },
+          {
+            "value": "一键",
+            "label": "富文本复制到公众号"
+          }
+        ],
+        "sections": {
+          "lead": {
+            "title": "为什么做一个公众号排版工具"
+          },
+          "features": {
+            "title": "从 Markdown 到公众号成稿"
+          },
+          "boundaries": {
+            "kicker": "03 / NOTES · 使用说明",
+            "title": "轻量工具，专注文字排版"
+          }
+        },
+        "features": [
+          {
+            "step": "01",
+            "name": "实时预览",
+            "desc": "左侧写 Markdown，右侧即时呈现排版效果，所见即所得。"
+          },
+          {
+            "step": "02",
+            "name": "模板与样式调整",
+            "desc": "内置排版模板，样式可按需调整，让每篇文章保持统一风格。"
+          },
+          {
+            "step": "03",
+            "name": "文件导入与导出",
+            "desc": "可以导入已有文件继续排版，也可以把内容导出保存。"
+          },
+          {
+            "step": "04",
+            "name": "草稿自动保存",
+            "desc": "编辑内容自动保存为草稿，关掉页面再回来也不会丢。"
+          },
+          {
+            "step": "05",
+            "name": "富文本复制",
+            "desc": "排好后复制为富文本，直接粘贴进公众号编辑器。"
+          }
+        ],
+        "boundaries": [
+          {
+            "tag": "NO SIGN-UP",
+            "title": "不用安装，也不用注册",
+            "text": "打开网页就能开始写，没有账号体系，也没有使用门槛。"
+          },
+          {
+            "tag": "TEXT FIRST",
+            "title": "当前版本专注文字",
+            "text": "暂不支持插入图片和图表，适合以文字为主的文章排版。"
+          },
+          {
+            "tag": "LOCAL DRAFT",
+            "title": "草稿只存在当前浏览器",
+            "text": "草稿保存在本地浏览器中，换设备或清理浏览器数据前请先导出。"
+          }
+        ]
+      }
     },
     {
-      "id": "app-05",
-      "code": "APP 05",
-      "status": "coming-soon",
-      "platform": "MORE · 持续更新",
-      "icon": "compass",
+      "id": "demo-kb-qa-case-study",
+      "index": "05",
+      "code": "PROJECT 05",
+      "status": "published",
+      "year": "2024",
+      "date": "2024.12.05",
+      "category": "CASE STUDY · 复盘",
+      "platform": "CASE STUDY · DEMO 复盘",
+      "icon": "db",
+      "badge": "DEMO 复盘",
+      "title": "企业知识库问答助手从 0 到 1（DEMO 复盘）",
       "titleLines": [
-        "APP 05",
-        "更多作品位"
+        "KB QA · DEMO",
+        "企业知识库问答助手"
       ],
-      "summary": "持续构思与构建中的下一款产品。这里留给未来冒出来的好点子与长期打磨的作品。",
+      "summary": "一个虚构的企业知识库问答项目复盘（DEMO）：从文档治理、检索选型到允许拒答，演示从 0 到 1 的关键判断过程。",
+      "tags": [
+        "知识库",
+        "RAG",
+        "B 端",
+        "DEMO"
+      ],
       "url": "",
-      "cta": "敬请期待",
-      "highlights": [
-        "在 content.js 中可随时增删项目卡片数量",
-        "页面会自动适配展示布局"
-      ]
+      "cta": "阅读复盘",
+      "hasDetailPage": true,
+      "detail": {
+        "subtitle": "示例内容（DEMO）：以一个虚构的企业知识库问答项目为例，复盘从 0 到 1 过程中最关键的几次取舍。",
+        "leadParagraphs": [
+          "**说明：本案例为虚构的示例场景（DEMO），用于展示 AI 项目中的判断过程，不对应真实客户与数据。**",
+          "设想一家中型企业：制度、流程和产品文档散落在多个系统里，员工找一个答案要问好几个人。业务方希望做一个内部知识库问答助手，但约束也很明确：数据不能出域、预算有限，而且**答错的代价远高于答不上来**。",
+          "所以这个项目真正的核心问题不是“能不能接上大模型”，而是：**怎样让答案可信、可追溯，并且能持续变好。**"
+        ],
+        "sections": {
+          "lead": {
+            "kicker": "01 / CONTEXT · 背景与约束",
+            "title": "这个项目真正要解决什么"
+          },
+          "features": {
+            "kicker": "02 / DECISIONS · 关键判断",
+            "title": "三次取舍与最终方案"
+          },
+          "boundaries": {
+            "kicker": "03 / RETRO · 复盘",
+            "title": "回头看，最值得带走的经验"
+          }
+        },
+        "features": [
+          {
+            "step": "01",
+            "name": "先治理一个领域，而不是全量灌库",
+            "desc": "与其把所有文档一次性塞进知识库，不如先选一个高频、文档相对规范的领域打样，把清洗、切分和权限做扎实，再逐步扩展。"
+          },
+          {
+            "step": "02",
+            "name": "混合检索 + 重排，而不是单押一条路线",
+            "desc": "纯向量检索懂语义但容易漏掉专有名词，纯关键词检索精确但不懂同义表达；最终选择两者混合召回，再用重排模型排序。"
+          },
+          {
+            "step": "03",
+            "name": "允许拒答，而不是硬答",
+            "desc": "检索不到可靠依据时明确告诉用户“没找到”，并引导到人工渠道。宁可少答，也不让看似流畅的错误答案透支信任。"
+          },
+          {
+            "step": "04",
+            "name": "最终方案：四层结构",
+            "desc": "文档治理 → 混合检索 → 引用与拒答 → 反馈闭环：每个回答都附上出处，用户反馈回流用于持续优化。"
+          }
+        ],
+        "boundaries": [
+          {
+            "tag": "GOVERNANCE FIRST",
+            "title": "数据质量决定效果上限",
+            "text": "模型和检索策略都可以换，但文档本身混乱，任何方案都救不回来；最值得前置投入的是文档治理。"
+          },
+          {
+            "tag": "TRUST",
+            "title": "可追溯比“看起来聪明”更重要",
+            "text": "企业场景里，带出处的回答和坦诚的拒答，比流畅却无法验证的回答更能建立长期信任。"
+          },
+          {
+            "tag": "FEEDBACK LOOP",
+            "title": "上线只是开始",
+            "text": "把点赞、纠错和“没找到”沉淀下来，才知道下一步该补哪些文档、调哪些策略。"
+          }
+        ]
+      }
     }
   ],
   "about": {
