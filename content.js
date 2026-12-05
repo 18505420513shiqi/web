@@ -4391,7 +4391,6 @@ window.SITE_CONTENT = {
       "year": "2026",
       "category": "AI WORKFLOW · 自动化流水线",
       "platform": "AI WORKFLOW · 可交互体验",
-      "icon": "film",
       "title": "自动化剪辑",
       "titleLines": [
         "AUTO CLIP",
@@ -4499,7 +4498,6 @@ window.SITE_CONTENT = {
       "date": "2026.09.08",
       "category": "PROJECT / TOOL · 项目与工具",
       "platform": "WRITING TOOL · 在线可用",
-      "icon": "tree",
       "title": "枝间 · Markdown 思维导图",
       "titleLines": [
         "ZHIJIAN MINDMAP",
@@ -4598,7 +4596,6 @@ window.SITE_CONTENT = {
       "date": "2026.09.07",
       "category": "PROJECT / TOOL · 项目与工具",
       "platform": "AI TOOL · 在线可用",
-      "icon": "doc",
       "title": "产品文档助手",
       "titleLines": [
         "PRODUCT DOC",
@@ -4692,7 +4689,6 @@ window.SITE_CONTENT = {
       "date": "2026.09.05",
       "category": "PROJECT / TOOL · 项目与工具",
       "platform": "WRITING TOOL · 在线可用",
-      "icon": "pen",
       "title": "纸间 · 公众号排版",
       "titleLines": [
         "ZHIJIAN",
@@ -4796,7 +4792,6 @@ window.SITE_CONTENT = {
       "date": "2024.12.05",
       "category": "CASE STUDY · 复盘",
       "platform": "CASE STUDY · DEMO 复盘",
-      "icon": "db",
       "badge": "DEMO 复盘",
       "title": "企业知识库问答助手从 0 到 1（DEMO 复盘）",
       "titleLines": [

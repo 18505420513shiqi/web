@@ -63,29 +63,6 @@
     `,
   };
 
-  const ICON_SVGS = {
-    doc:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.5H22.5L29 11V33.5H10Z"/><path d="M22.5 4.5V11H29"/><line x1="14" y1="17" x2="25" y2="17"/><line x1="14" y1="22" x2="25" y2="22"/><line x1="14" y1="27" x2="21" y2="27"/></svg>',
-    tree:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="15.5" width="10" height="7" rx="2"/><rect x="24" y="5.5" width="10" height="7" rx="2"/><rect x="24" y="15.5" width="10" height="7" rx="2"/><rect x="24" y="25.5" width="10" height="7" rx="2"/><path d="M14 19H18.5M18.5 9V29M18.5 9H24M18.5 19H24M18.5 29H24"/></svg>',
-    pen:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25.5 5.5L32.5 12.5L15 30L6.5 31.5L8 23Z"/><line x1="21.5" y1="9.5" x2="28.5" y2="16.5"/><line x1="17" y1="33" x2="32" y2="33"/></svg>',
-    db:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="19" cy="9" rx="11" ry="4"/><path d="M8 9V29C8 31.2 12.9 33 19 33S30 31.2 30 29V9"/><path d="M8 19C8 21.2 12.9 23 19 23S30 21.2 30 19"/></svg>',
-    film:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="29" height="23" rx="3.2"/><line x1="11" y1="7.5" x2="11" y2="30.5"/><line x1="27" y1="7.5" x2="27" y2="30.5"/><line x1="4.5" y1="14.5" x2="11" y2="14.5"/><line x1="4.5" y1="23.5" x2="11" y2="23.5"/><line x1="27" y1="14.5" x2="33.5" y2="14.5"/><line x1="27" y1="23.5" x2="33.5" y2="23.5"/><polygon points="17,15 23,19 17,23" fill="currentColor" stroke="none"/></svg>',
-    phone:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="4" width="18" height="30" rx="3.5"/><line x1="16" y1="8.5" x2="22" y2="8.5"/><circle cx="19" cy="29.5" r="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="13" width="11" height="11" rx="2"/></svg>',
-    spark:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L22 15.5L32.5 18.5L22 21.5L19 32L16 21.5L5.5 18.5L16 15.5L19 5Z"/><circle cx="29.5" cy="8.5" r="1.8"/><circle cx="8.5" cy="29.5" r="1.4"/></svg>',
-    window:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7" width="29" height="24" rx="3"/><line x1="4.5" y1="13.5" x2="33.5" y2="13.5"/><circle cx="8.8" cy="10.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="12.2" cy="10.2" r="0.9" fill="currentColor" stroke="none"/><path d="M11 20.5L14.5 23L11 25.5"/><line x1="17.5" y1="25.5" x2="25.5" y2="25.5"/></svg>',
-    wave:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="19" x2="6" y2="19"/><line x1="11" y1="13" x2="11" y2="25"/><line x1="16" y1="7.5" x2="16" y2="30.5"/><line x1="21.5" y1="11" x2="21.5" y2="27"/><line x1="27" y1="14.5" x2="27" y2="23.5"/><line x1="32" y1="17" x2="32" y2="21"/></svg>',
-    compass:
-      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="13.5"/><polygon points="24.2,13.8 21.2,21.2 13.8,24.2 16.8,16.8"/><circle cx="19" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>',
-  };
-
   function makeAutoClipCoverSvg(wide = false, sfx = "") {
     if (wide) {
       return `
@@ -717,24 +694,27 @@
         : app.id === "auto-clip"
           ? makeAutoClipCoverSvg(false, "-grid")
           : makeWorkCoverSvg(100 + i, app.code, app);
-      btn.className = `app-card ${isLive ? "is-live" : ""}`;
-      const iconSvg = ICON_SVGS[app.icon] || ICON_SVGS.phone;
+      btn.className = `app-card ${isLive ? "is-live" : ""} ${i === 0 ? "is-featured" : ""}`;
       const lines = Array.isArray(app.titleLines) ? app.titleLines : [app.code || "APP", app.title || ""];
       const badgeText = app.badge !== undefined ? app.badge : isLive ? "可交互体验" : "";
       const liveBadge = badgeText ? `<span class="app-live-badge"><i aria-hidden="true"></i>${escapeHtml(badgeText)}</span>` : "";
       btn.innerHTML = `
         <span class="app-cover" aria-hidden="true">${coverHtml}</span>
-        <span class="app-card-top">
-          <span class="app-icon" aria-hidden="true">${iconSvg}</span>
-          ${liveBadge}
+        <span class="app-body">
+          <span class="app-card-top">
+            <span class="app-platform">${escapeHtml(app.platform || "APP")}</span>
+            ${liveBadge}
+          </span>
+          <span class="app-title">
+            <span>${escapeHtml(lines[0] || "")}</span>
+            <span>${escapeHtml(lines[1] || "")}</span>
+          </span>
+          <span class="app-desc">${escapeHtml(app.summary || "")}</span>
+          <span class="app-foot">
+            <span class="app-year">${escapeHtml(app.year || "")}</span>
+            <span class="app-cta">${escapeHtml(app.cta || "查看详情")} <span aria-hidden="true">→</span></span>
+          </span>
         </span>
-        <span class="app-platform">${escapeHtml(app.platform || "APP")}</span>
-        <span class="app-title">
-          <span>${escapeHtml(lines[0] || "")}</span>
-          <span>${escapeHtml(lines[1] || "")}</span>
-        </span>
-        <span class="app-desc">${escapeHtml(app.summary || "")}</span>
-        <span class="app-cta">${escapeHtml(app.cta || "查看详情")} <span aria-hidden="true">→</span></span>
       `;
       btn.addEventListener("click", () => openApp(app));
       container.appendChild(btn);
