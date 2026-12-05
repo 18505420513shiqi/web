@@ -694,26 +694,13 @@
         : app.id === "auto-clip"
           ? makeAutoClipCoverSvg(false, "-grid")
           : makeWorkCoverSvg(100 + i, app.code, app);
-      btn.className = `app-card ${isLive ? "is-live" : ""} ${i === 0 ? "is-featured" : ""}`;
-      const lines = Array.isArray(app.titleLines) ? app.titleLines : [app.code || "APP", app.title || ""];
-      const badgeText = app.badge !== undefined ? app.badge : isLive ? "可交互体验" : "";
-      const liveBadge = badgeText ? `<span class="app-live-badge"><i aria-hidden="true"></i>${escapeHtml(badgeText)}</span>` : "";
+      btn.className = `app-card ${isLive ? "is-live" : ""}`;
+      const name = app.title || (Array.isArray(app.titleLines) ? app.titleLines.join(" · ") : app.code || "");
       btn.innerHTML = `
         <span class="app-cover" aria-hidden="true">${coverHtml}</span>
         <span class="app-body">
-          <span class="app-card-top">
-            <span class="app-platform">${escapeHtml(app.platform || "APP")}</span>
-            ${liveBadge}
-          </span>
-          <span class="app-title">
-            <span>${escapeHtml(lines[0] || "")}</span>
-            <span>${escapeHtml(lines[1] || "")}</span>
-          </span>
-          <span class="app-desc">${escapeHtml(app.summary || "")}</span>
-          <span class="app-foot">
-            <span class="app-year">${escapeHtml(app.year || "")}</span>
-            <span class="app-cta">${escapeHtml(app.cta || "查看详情")} <span aria-hidden="true">→</span></span>
-          </span>
+          <span class="app-name">${escapeHtml(name)}</span>
+          <span class="app-arrow" aria-hidden="true">→</span>
         </span>
       `;
       btn.addEventListener("click", () => openApp(app));

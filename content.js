@@ -4784,15 +4784,111 @@ window.SITE_CONTENT = {
       }
     },
     {
-      "id": "demo-kb-qa-case-study",
+      "id": "model-eval",
       "index": "05",
       "code": "PROJECT 05",
+      "status": "published",
+      "year": "2026",
+      "date": "2026.07.30",
+      "category": "PROJECT / TOOL · 项目与工具",
+      "platform": "AI TOOL · 本地工具",
+      "title": "模型回答裁判器",
+      "titleLines": [
+        "MODEL JUDGE",
+        "模型回答裁判器"
+      ],
+      "cover": "assets/projects/model-eval/cover.png",
+      "summary": "粘贴原始问题、二元评分标准和多份模型回答，调用 DeepSeek 逐项判定，给出理由、证据、分数和排名。",
+      "tags": [
+        "模型评测",
+        "AI 裁判",
+        "Excel"
+      ],
+      "url": "",
+      "cta": "查看项目",
+      "hasDetailPage": true,
+      "detail": {
+        "subtitle": "粘贴题目、评分标准和多份模型回答，让 AI 当裁判：逐项判定、给出证据、算分排名。",
+        "leadParagraphs": [
+          "对比多个模型的回答时，靠肉眼逐条看既慢又主观，换一个人看，结论可能就不一样。",
+          "「模型回答裁判器」只做一件事——**当裁判**：你提供原始问题、二元评分标准和多份模型回答，它为每份回答独立调用 DeepSeek，按标准逐项判定，并给出理由、直接证据、分数和排名。"
+        ],
+        "metrics": [
+          {
+            "value": "99",
+            "label": "批量评测最大并发"
+          },
+          {
+            "value": "6 种",
+            "label": "评测状态全程可追踪"
+          },
+          {
+            "value": "Excel",
+            "label": "全部版本导出 · 导入"
+          }
+        ],
+        "sections": {
+          "lead": {
+            "title": "为什么需要一个模型回答裁判器"
+          },
+          "features": {
+            "title": "从粘贴题目到排名结果"
+          },
+          "boundaries": {
+            "kicker": "03 / DETAILS · 设计细节",
+            "title": "可控、可追溯、可复用"
+          }
+        },
+        "features": [
+          {
+            "step": "01",
+            "name": "全局控制",
+            "desc": "评测版本可新建、切换、命名和删除（删除前二次确认）；新建时可选择拷贝上一版本的问题、标准和回答。"
+          },
+          {
+            "step": "02",
+            "name": "评测准备",
+            "desc": "原始问题、评分标准、模型回答三栏并列输入，支持添加多份“模型名称 + 模型回答”。"
+          },
+          {
+            "step": "03",
+            "name": "评测执行",
+            "desc": "每份回答独立调用 DeepSeek API，批量最大并发 99；可只评测未评测记录、重新评测全部，也可随时终止。"
+          },
+          {
+            "step": "04",
+            "name": "评测结果",
+            "desc": "按最终分排序、同分并列；展示红线、原始分、最终分、得分率，以及逐项理由和直接证据。"
+          }
+        ],
+        "boundaries": [
+          {
+            "tag": "STATUS",
+            "title": "六种状态，进度一目了然",
+            "text": "未评测、评测中、成功、请求失败、解析失败、已终止，每份回答走到哪一步、卡在哪里都清清楚楚。"
+          },
+          {
+            "tag": "EXCEL",
+            "title": "评测记录可导出、可导入",
+            "text": "全部版本导出为单工作表 Excel；导入时合法行全量替换，并拒绝公式和宏。"
+          },
+          {
+            "tag": "JUDGE ONLY",
+            "title": "只负责“裁判”",
+            "text": "题目、评分标准和候选回答由你提供，工具专注把判定做准、把依据摆清楚。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-kb-qa-case-study",
+      "index": "06",
+      "code": "PROJECT 06",
       "status": "published",
       "year": "2024",
       "date": "2024.12.05",
       "category": "CASE STUDY · 复盘",
       "platform": "CASE STUDY · DEMO 复盘",
-      "badge": "DEMO 复盘",
       "title": "企业知识库问答助手从 0 到 1（DEMO 复盘）",
       "titleLines": [
         "KB QA · DEMO",
