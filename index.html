@@ -32,8 +32,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle cobalt view-switch progress hairline -->
+  <!-- Subtle cobalt view-switch progress hairline & article reading progress bar -->
   <div class="route-bar" id="route-bar" aria-hidden="true"></div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
   <!-- =====================================================================
        FIXED TOP NAVIGATION BAR (Left MTH · Center 01-04 Tabs · Right Email)
@@ -381,19 +382,64 @@
           <div class="writing-main">
             <div class="writing-intro">
               <p>
-                在这里持续沉淀关于 AI 业务落地、大模型应用设计、评测与确定性交付以及独立开发的深度文章。
+                在这里持续沉淀关于 AI 业务落地、大模型商业化、Agent 演进与行业趋势的深度观察。
               </p>
               <p>
-                文章正文正在整理与撰写中，以下已预留好专栏结构与阅读弹窗，后续定稿即可直接填入发布。
+                文章按最新日期倒序展示，点击任意条目即可进入独立阅读页并支持点击配图放大查看。
               </p>
             </div>
 
             <div class="writing-filters" id="writing-filters" role="tablist" aria-label="文章分类筛选"></div>
 
             <ul class="articles" id="articles-list" aria-label="文章列表"></ul>
+
+            <nav class="writing-pagination" id="writing-pagination" aria-label="文章分页" hidden></nav>
           </div>
         </div>
       </div>
+
+      <footer class="view-footer view-footer-light">
+        <div class="vf-inner">
+          <span>© 2026 马廷昊-持续进化的AIPM</span>
+          <a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2B: 文章正文独立页面 (#article/<id>) — Full-Page Article Reader
+         =================================================================== -->
+    <section class="page-view" id="view-article" data-view="article" aria-labelledby="article-page-title" hidden>
+      <article class="article-page">
+        <div class="article-topbar">
+          <button type="button" class="article-back-btn" id="article-back-btn">
+            <span aria-hidden="true">←</span> 返回文章列表
+          </button>
+          <div class="article-topbar-right">
+            <span class="article-serial" id="article-page-serial">WRITING · 01</span>
+            <button type="button" class="article-share-btn" id="article-share-btn">复制文章链接</button>
+          </div>
+        </div>
+
+        <header class="article-header">
+          <div class="article-meta-row" id="article-page-meta"></div>
+          <h1 class="article-page-title" id="article-page-title"></h1>
+          <p class="article-page-summary" id="article-page-summary"></p>
+        </header>
+
+        <div class="article-prose" id="article-page-body"></div>
+
+        <footer class="article-endcard" id="article-page-endcard">
+          <div class="article-author-box">
+            <p class="article-author-name">马廷昊-持续进化的AIPM</p>
+            <p class="article-author-sub" id="article-page-datefoot">AI 不该停在概念里，而要真正落在业务中。</p>
+          </div>
+          <div class="article-end-actions">
+            <a href="#writing" class="btn btn-out" data-route="writing">← 返回全部文章</a>
+            <a href="mailto:matinghao1@outlook.com" class="btn btn-fill">邮件交流 ↗</a>
+          </div>
+        </footer>
+      </article>
 
       <footer class="view-footer view-footer-light">
         <div class="vf-inner">
@@ -416,16 +462,14 @@
         <div class="projects-inner">
           <div class="projects-lead">
             <h2 class="projects-hl" id="projects-heading">
-              <span>从零到一</span>
-              <span>亲手打造的</span>
-              <span class="cobalt">独立 APP 项目</span>
+              <span>我的项目</span>
             </h2>
             <div class="projects-copy">
               <p>
                 作为持续进化的 AIPM，我相信最好的产品直觉来自亲手把想法做成真实可用的工具。
               </p>
               <p>
-                以下项目位已为即将上线的独立 App 预留——涵盖 iOS、macOS 与 AI Web 应用，后续持续更新。
+                首个项目「自动化剪辑」已上线，点击卡片可进入独立详情页并直接交互体验完整流水线；其余项目位持续更新中。
               </p>
             </div>
           </div>
@@ -435,6 +479,70 @@
       </div>
 
       <footer class="view-footer view-footer-dark">
+        <div class="vf-inner">
+          <span>© 2026 马廷昊-持续进化的AIPM</span>
+          <a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3B: 项目详情独立页面 (#project/<id>) — Editorial Showcase + Interactive Workbench
+         =================================================================== -->
+    <section class="page-view" id="view-project" data-view="project" aria-labelledby="project-page-title" hidden>
+      <article class="project-page">
+        <div class="project-topbar">
+          <button type="button" class="article-back-btn" id="project-back-btn">
+            <span aria-hidden="true">←</span> 返回全部项目
+          </button>
+          <div class="article-topbar-right">
+            <span class="article-serial" id="project-page-serial">PROJECT · 01</span>
+            <button type="button" class="article-share-btn" id="project-share-btn">复制项目链接</button>
+          </div>
+        </div>
+
+        <header class="project-header">
+          <div class="article-meta-row" id="project-page-meta"></div>
+          <h1 class="project-page-title" id="project-page-title"></h1>
+          <p class="project-page-summary" id="project-page-summary"></p>
+          <ul class="project-tags-row" id="project-page-tags" aria-label="项目标签"></ul>
+          <div class="project-header-actions" id="project-header-actions"></div>
+        </header>
+
+        <figure class="project-hero-visual" id="project-hero-visual" aria-label="项目概念视觉图"></figure>
+
+        <div class="project-metrics-strip" id="project-metrics-strip" aria-label="核心能力指标"></div>
+
+        <!-- Interactive Functional Workbench Mount Point -->
+        <section class="project-workbench-section" id="project-workbench-section" aria-labelledby="wb-heading" hidden>
+          <div class="project-section-head">
+            <div>
+              <p class="ed-kicker">INTERACTIVE PLAYGROUND · 可交互功能展示台</p>
+              <h2 class="project-section-title" id="wb-heading">点一下，亲手跑通整条自动化剪辑流水线</h2>
+            </div>
+            <p class="project-section-note">
+              纯前端交互模拟 · 展示真实功能流转与人机协作卡点（演示数据为合成示例）
+            </p>
+          </div>
+          <div id="project-workbench-root"></div>
+        </section>
+
+        <!-- Editorial Feature Breakdown (No setup/SOP docs, features only) -->
+        <div class="project-editorial-body" id="project-editorial-body"></div>
+
+        <footer class="article-endcard project-endcard">
+          <div class="article-author-box">
+            <p class="article-author-name">马廷昊-持续进化的AIPM</p>
+            <p class="article-author-sub" id="project-page-foot">AI 不该停在概念里，而要真正落在业务中。</p>
+          </div>
+          <div class="article-end-actions">
+            <a href="#projects" class="btn btn-out" data-route="projects">← 返回全部项目</a>
+            <a href="mailto:matinghao1@outlook.com" class="btn btn-fill">邮件交流方案 ↗</a>
+          </div>
+        </footer>
+      </article>
+
+      <footer class="view-footer view-footer-light">
         <div class="vf-inner">
           <span>© 2026 马廷昊-持续进化的AIPM</span>
           <a href="mailto:matinghao1@outlook.com">matinghao1@outlook.com</a>
@@ -458,38 +566,6 @@
 
           <div class="about-grid">
             <aside class="about-side">
-              <div class="about-avatar" aria-hidden="true">
-                <svg viewBox="0 0 320 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <radialGradient id="aboutGlow" cx="72%" cy="28%" r="70%">
-                      <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.72" />
-                      <stop offset="55%" stop-color="#172c66" stop-opacity="0.34" />
-                      <stop offset="100%" stop-color="#0f1726" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <rect width="320" height="360" fill="#0f1726" />
-                  <rect width="320" height="360" fill="url(#aboutGlow)" />
-                  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
-                    <line x1="0" y1="72" x2="320" y2="72" />
-                    <line x1="0" y1="144" x2="320" y2="144" />
-                    <line x1="0" y1="216" x2="320" y2="216" />
-                    <line x1="0" y1="288" x2="320" y2="288" />
-                    <line x1="80" y1="0" x2="80" y2="360" />
-                    <line x1="160" y1="0" x2="160" y2="360" />
-                    <line x1="240" y1="0" x2="240" y2="360" />
-                  </g>
-                  <circle cx="160" cy="146" r="46" fill="none" stroke="#a9bcff" stroke-opacity="0.45" stroke-width="1.4" />
-                  <circle cx="160" cy="136" r="18" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.4" />
-                  <path d="M126 184 C132 162, 188 162, 194 184" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />
-                  <text x="160" y="238" text-anchor="middle" fill="#a9bcff" fill-opacity="0.82" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6">
-                    PORTRAIT SLOT
-                  </text>
-                  <text x="160" y="258" text-anchor="middle" fill="#ffffff" fill-opacity="0.52" font-family="Noto Sans SC, sans-serif" font-size="12">
-                    个人头像 / 照片预留位
-                  </text>
-                </svg>
-              </div>
-
               <dl class="about-facts">
                 <div>
                   <dt>NAME</dt>
@@ -502,14 +578,6 @@
                 <div>
                   <dt>EMAIL</dt>
                   <dd><a href="mailto:matinghao1@outlook.com" class="fact-link">matinghao1@outlook.com</a></dd>
-                </div>
-                <div>
-                  <dt>LOCATION</dt>
-                  <dd id="about-location">待补充城市</dd>
-                </div>
-                <div>
-                  <dt>STATUS</dt>
-                  <dd id="about-status">持续进化 · 构建中</dd>
                 </div>
               </dl>
             </aside>
@@ -526,12 +594,7 @@
               </div>
 
               <div class="about-block">
-                <p class="about-kicker">03 / EXPERIENCE · 经历与足迹</p>
-                <ul class="about-timeline" id="about-timeline"></ul>
-              </div>
-
-              <div class="about-block">
-                <p class="about-kicker">04 / CONTACT · 联系邮箱</p>
+                <p class="about-kicker">03 / CONTACT · 联系邮箱</p>
                 <div class="about-connect">
                   <a href="mailto:matinghao1@outlook.com" class="contact-pill is-primary">
                     EMAIL · matinghao1@outlook.com ↗
@@ -556,23 +619,38 @@
   </main>
 
   <!-- =====================================================================
-       DETAIL MODAL / READER DRAWER (Articles & App Projects)
+       DETAIL MODAL / EDITORIAL ARTICLE READER
        ===================================================================== -->
   <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet" id="modal-sheet">
+      <div class="modal-progress-track" aria-hidden="true">
+        <div class="modal-progress-bar" id="modal-progress"></div>
+      </div>
       <div class="modal-top">
         <span class="modal-kicker" id="modal-kicker">WRITING · 01</span>
         <button type="button" class="modal-close" id="modal-close" aria-label="关闭窗口">ESC · 关闭</button>
       </div>
-      <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-meta" id="modal-meta"></p>
-      <div class="modal-body" id="modal-body"></div>
-      <div class="modal-foot" id="modal-foot"></div>
+      <div class="modal-scroll" id="modal-scroll">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-meta" id="modal-meta"></p>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-foot" id="modal-foot"></div>
+      </div>
     </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox for Article Infographics -->
+  <div class="lightbox" id="img-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图">关闭 ×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
   </div>
 
   <script src="landdots.js"></script>
   <script src="content.js"></script>
+  <script src="project-demo.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

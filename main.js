@@ -64,6 +64,8 @@
   };
 
   const ICON_SVGS = {
+    film:
+      '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="29" height="23" rx="3.2"/><line x1="11" y1="7.5" x2="11" y2="30.5"/><line x1="27" y1="7.5" x2="27" y2="30.5"/><line x1="4.5" y1="14.5" x2="11" y2="14.5"/><line x1="4.5" y1="23.5" x2="11" y2="23.5"/><line x1="27" y1="14.5" x2="33.5" y2="14.5"/><line x1="27" y1="23.5" x2="33.5" y2="23.5"/><polygon points="17,15 23,19 17,23" fill="currentColor" stroke="none"/></svg>',
     phone:
       '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="4" width="18" height="30" rx="3.5"/><line x1="16" y1="8.5" x2="22" y2="8.5"/><circle cx="19" cy="29.5" r="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="13" width="11" height="11" rx="2"/></svg>',
     spark:
@@ -76,7 +78,202 @@
       '<svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="13.5"/><polygon points="24.2,13.8 21.2,21.2 13.8,24.2 16.8,16.8"/><circle cx="19" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>',
   };
 
-  function makeWorkCoverSvg(idx, code) {
+  function makeAutoClipCoverSvg(wide = false) {
+    if (wide) {
+      return `
+        <svg viewBox="0 0 1120 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自动化剪辑流水线概念视觉图">
+          <defs>
+            <radialGradient id="acHeroGlow1" cx="76%" cy="28%" r="65%">
+              <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.72"/>
+              <stop offset="48%" stop-color="#173078" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="acHeroGlow2" cx="22%" cy="82%" r="52%">
+              <stop offset="0%" stop-color="#e9b949" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="acGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e9b949" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#e9b949" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#e9b949" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1120" height="460" fill="#0b101d"/>
+          <rect width="1120" height="460" fill="url(#acHeroGlow1)"/>
+          <rect width="1120" height="460" fill="url(#acHeroGlow2)"/>
+          <g stroke="#ffffff" stroke-opacity="0.055" stroke-width="1">
+            <line x1="0" y1="92" x2="1120" y2="92"/><line x1="0" y1="184" x2="1120" y2="184"/>
+            <line x1="0" y1="276" x2="1120" y2="276"/><line x1="0" y1="368" x2="1120" y2="368"/>
+            <line x1="160" y1="0" x2="160" y2="460"/><line x1="320" y1="0" x2="320" y2="460"/>
+            <line x1="480" y1="0" x2="480" y2="460"/><line x1="640" y1="0" x2="640" y2="460"/>
+            <line x1="800" y1="0" x2="800" y2="460"/><line x1="960" y1="0" x2="960" y2="460"/>
+          </g>
+
+          <!-- Left: Input Long Video Waveform + State Pool -->
+          <g transform="translate(58 70)">
+            <rect x="0" y="0" width="292" height="148" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+            <text x="18" y="28" fill="#a9bcff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">01 / RAW STREAM + TRANSCRIPT</text>
+            <rect x="18" y="46" width="256" height="44" rx="7" fill="rgba(47,99,255,0.14)" stroke="rgba(169,188,255,0.22)"/>
+            <path d="M32 68 L44 57 L56 76 L68 53 L80 79 L92 61 L104 72 L116 54 L128 80 L140 60 L152 75 L164 56 L176 74 L188 64 L200 77 L212 58 L224 72 L236 62 L248 70 L260 66" fill="none" stroke="#6f95ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="96" y="46" width="84" height="44" rx="5" fill="rgba(233,185,73,0.18)" stroke="#e9b949" stroke-width="1.2"/>
+            <text x="138" y="106" text-anchor="middle" fill="#e9b949" font-family="JetBrains Mono, monospace" font-size="10">CLIP-01 · 74s HOOK</text>
+            <rect x="18" y="116" width="76" height="18" rx="9" fill="rgba(47,99,255,0.28)"/>
+            <text x="56" y="128" text-anchor="middle" fill="#dce5ff" font-family="Noto Sans SC, sans-serif" font-size="10">本地转写</text>
+            <rect x="102" y="116" width="82" height="18" rx="9" fill="rgba(233,185,73,0.22)"/>
+            <text x="143" y="128" text-anchor="middle" fill="#f5d37d" font-family="Noto Sans SC, sans-serif" font-size="10">AI 选片候选</text>
+            <rect x="192" y="116" width="82" height="18" rx="9" fill="rgba(255,255,255,0.08)"/>
+            <text x="233" y="128" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="Noto Sans SC, sans-serif" font-size="10">人工标待剪</text>
+          </g>
+
+          <!-- Left bottom: 3-Pool State Machine -->
+          <g transform="translate(58 242)">
+            <rect x="0" y="0" width="292" height="148" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="18" y="28" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">STATE MACHINE // 3 POOLS</text>
+            <rect x="18" y="44" width="256" height="24" rx="6" fill="rgba(255,255,255,0.05)"/>
+            <circle cx="32" cy="56" r="4" fill="#6f95ff"/>
+            <text x="44" y="60" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-size="11.5">① 复盘池</text>
+            <text x="260" y="60" text-anchor="end" fill="#a9bcff" font-family="JetBrains Mono, monospace" font-size="10">DONE</text>
+            <rect x="18" y="76" width="256" height="24" rx="6" fill="rgba(47,99,255,0.18)" stroke="rgba(47,99,255,0.45)"/>
+            <circle cx="32" cy="88" r="4" fill="#e9b949"/>
+            <text x="44" y="92" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-size="11.5">② 候选切片池</text>
+            <text x="260" y="92" text-anchor="end" fill="#f5d37d" font-family="JetBrains Mono, monospace" font-size="10">TO CLIP → CLIPPED</text>
+            <rect x="18" y="108" width="256" height="24" rx="6" fill="rgba(255,255,255,0.05)"/>
+            <circle cx="32" cy="120" r="4" fill="#47d18c"/>
+            <text x="44" y="124" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-size="11.5">③ 发布池</text>
+            <text x="260" y="124" text-anchor="end" fill="#7be6b0" font-family="JetBrains Mono, monospace" font-size="10">SCHEDULED 10:00</text>
+          </g>
+
+          <!-- Flow connector arrows -->
+          <path d="M350 144 C394 144, 404 220, 452 220" fill="none" stroke="#2f63ff" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M350 316 C394 316, 404 240, 452 240" fill="none" stroke="rgba(169,188,255,0.5)" stroke-width="1.5"/>
+          <path d="M668 230 C712 230, 720 148, 768 148" fill="none" stroke="#2f63ff" stroke-width="2"/>
+          <path d="M668 230 C712 230, 720 314, 768 314" fill="none" stroke="#e9b949" stroke-width="1.8" stroke-dasharray="5 5"/>
+
+          <!-- Center: 9:16 Vertical Packaging Frame -->
+          <g transform="translate(454 38)">
+            <rect x="0" y="0" width="212" height="384" rx="22" fill="#08080b" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+            <rect x="8" y="8" width="196" height="368" rx="16" fill="#0d0e14"/>
+            <text x="106" y="34" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.4">9:16 AUTO PACKAGING</text>
+            <!-- Top Title Block -->
+            <text x="106" y="72" text-anchor="middle" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="17">为什么 90% 的 AI 功能</text>
+            <text x="106" y="96" text-anchor="middle" fill="#e9b949" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="18">上线后没人用</text>
+            <text x="106" y="114" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="2">WHY AI FEATURES FAIL</text>
+            <!-- Gold Hairline Top -->
+            <rect x="20" y="130" width="172" height="2" fill="url(#acGoldLine)"/>
+            <!-- Video Window -->
+            <rect x="14" y="132" width="184" height="106" fill="#17233d"/>
+            <circle cx="106" cy="176" r="24" fill="rgba(47,99,255,0.3)" stroke="#6f95ff" stroke-width="1.2"/>
+            <polygon points="101,167 116,176 101,185" fill="#ffffff"/>
+            <rect x="26" y="216" width="160" height="4" rx="2" fill="rgba(255,255,255,0.16)"/>
+            <rect x="26" y="216" width="96" height="4" rx="2" fill="#2f63ff"/>
+            <!-- Gold Hairline Bottom -->
+            <rect x="20" y="238" width="172" height="2" fill="url(#acGoldLine)"/>
+            <!-- Key Quote Card -->
+            <line x1="56" y1="264" x2="78" y2="264" stroke="#e9b949" stroke-width="1.4"/>
+            <text x="106" y="268" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Noto Sans SC, sans-serif" font-size="9.5">划重点</text>
+            <line x1="134" y1="264" x2="156" y2="264" stroke="#e9b949" stroke-width="1.4"/>
+            <text x="106" y="294" text-anchor="middle" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="14.5">别为技术找需求</text>
+            <text x="106" y="314" text-anchor="middle" fill="#e9b949" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="14.5">先锁死真实断点</text>
+            <!-- Single-line Caption -->
+            <rect x="24" y="338" width="164" height="22" rx="6" fill="rgba(255,255,255,0.08)"/>
+            <text x="106" y="352" text-anchor="middle" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-size="9.5">真正留住人的是确定的业务闭环</text>
+          </g>
+
+          <!-- Right Top: 4-Platform Scheduled Distribution -->
+          <g transform="translate(770 70)">
+            <rect x="0" y="0" width="292" height="148" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.14)"/>
+            <text x="18" y="28" fill="#a9bcff" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">04 / MULTI-PLATFORM SCHEDULE</text>
+            <g font-family="Noto Sans SC, sans-serif" font-size="11.5">
+              <rect x="18" y="44" width="122" height="36" rx="8" fill="rgba(47,99,255,0.16)" stroke="rgba(47,99,255,0.4)"/>
+              <text x="30" y="61" fill="#ffffff" font-weight="700">抖音</text>
+              <text x="30" y="74" fill="#a9bcff" font-family="JetBrains Mono, monospace" font-size="9">3:4 · 10:00 定时</text>
+              <rect x="152" y="44" width="122" height="36" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)"/>
+              <text x="164" y="61" fill="#ffffff" font-weight="700">小红书</text>
+              <text x="164" y="74" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">3:4 · 10:00 定时</text>
+              <rect x="18" y="92" width="122" height="36" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)"/>
+              <text x="30" y="109" fill="#ffffff" font-weight="700">视频号</text>
+              <text x="30" y="122" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">3:4 · 12:00 定时</text>
+              <rect x="152" y="92" width="122" height="36" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)"/>
+              <text x="164" y="109" fill="#ffffff" font-weight="700">B 站</text>
+              <text x="164" y="122" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">16:9 · 12:00 定时</text>
+            </g>
+          </g>
+
+          <!-- Right Bottom: Data Monitor & Standard Iteration -->
+          <g transform="translate(770 242)">
+            <rect x="0" y="0" width="292" height="148" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="18" y="28" fill="#f5d37d" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">05 / ANALYTICS &amp; ITERATION</text>
+            <rect x="24" y="96" width="28" height="32" rx="4" fill="rgba(169,188,255,0.28)"/>
+            <rect x="64" y="78" width="28" height="50" rx="4" fill="rgba(169,188,255,0.48)"/>
+            <rect x="104" y="64" width="28" height="64" rx="4" fill="#2f63ff"/>
+            <rect x="144" y="48" width="28" height="80" rx="4" fill="#e9b949"/>
+            <path d="M38 88 L78 72 L118 58 L158 42" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+            <text x="190" y="68" fill="#ffffff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18">+28%</text>
+            <text x="190" y="86" fill="rgba(255,255,255,0.6)" font-family="Noto Sans SC, sans-serif" font-size="10.5">72h 完播趋势</text>
+            <rect x="190" y="102" width="84" height="22" rx="11" fill="rgba(71,209,140,0.18)" stroke="rgba(71,209,140,0.45)"/>
+            <text x="232" y="116" text-anchor="middle" fill="#7be6b0" font-family="JetBrains Mono, monospace" font-size="9.5">STD v1.0→v1.1</text>
+          </g>
+        </svg>
+      `;
+    }
+    return `
+      <svg viewBox="0 0 600 375" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="acCardGlow" cx="72%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#2f63ff" stop-opacity="0.82"/>
+            <stop offset="52%" stop-color="#193377" stop-opacity="0.36"/>
+            <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="375" fill="#0b101d"/>
+        <rect width="600" height="375" fill="url(#acCardGlow)"/>
+        <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+          <line x1="0" y1="75" x2="600" y2="75"/><line x1="0" y1="150" x2="600" y2="150"/>
+          <line x1="0" y1="225" x2="600" y2="225"/><line x1="0" y1="300" x2="600" y2="300"/>
+          <line x1="120" y1="0" x2="120" y2="375"/><line x1="240" y1="0" x2="240" y2="375"/>
+          <line x1="360" y1="0" x2="360" y2="375"/><line x1="480" y1="0" x2="480" y2="375"/>
+        </g>
+        <!-- Left pipeline stack -->
+        <g transform="translate(42 54)">
+          <rect x="0" y="0" width="236" height="46" rx="9" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+          <circle cx="20" cy="23" r="5" fill="#2f63ff"/>
+          <text x="36" y="21" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="700" font-size="12.5">01 归档转写 &amp; AI 选片</text>
+          <text x="36" y="36" fill="rgba(255,255,255,0.56)" font-family="JetBrains Mono, monospace" font-size="9.5">MKV → MP4 · 5–10 CLIPS</text>
+
+          <rect x="0" y="62" width="236" height="46" rx="9" fill="rgba(47,99,255,0.18)" stroke="rgba(47,99,255,0.55)"/>
+          <circle cx="20" cy="85" r="5" fill="#e9b949"/>
+          <text x="36" y="83" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="700" font-size="12.5">02 自动精剪 &amp; 9:16 包装</text>
+          <text x="36" y="98" fill="#a9bcff" font-family="JetBrains Mono, monospace" font-size="9.5">TITLE · QUOTE · CAPTION</text>
+
+          <rect x="0" y="124" width="236" height="46" rx="9" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+          <circle cx="20" cy="147" r="5" fill="#47d18c"/>
+          <text x="36" y="145" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="700" font-size="12.5">03 四平台定时发布 &amp; 复盘</text>
+          <text x="36" y="160" fill="rgba(255,255,255,0.56)" font-family="JetBrains Mono, monospace" font-size="9.5">DOUYIN · XHS · WECHAT · BILI</text>
+        </g>
+        <!-- Right 9:16 Mini Frame -->
+        <g transform="translate(362 36)">
+          <rect x="0" y="0" width="174" height="302" rx="18" fill="#08080b" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
+          <text x="87" y="42" text-anchor="middle" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="14">自动化剪辑</text>
+          <text x="87" y="62" text-anchor="middle" fill="#e9b949" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="14">AI 短视频流水线</text>
+          <line x1="22" y1="84" x2="152" y2="84" stroke="#e9b949" stroke-opacity="0.85" stroke-width="1.5"/>
+          <rect x="14" y="86" width="146" height="86" fill="#172440"/>
+          <circle cx="87" cy="129" r="19" fill="rgba(47,99,255,0.34)" stroke="#6f95ff" stroke-width="1.2"/>
+          <polygon points="83,121 96,129 83,137" fill="#ffffff"/>
+          <line x1="22" y1="174" x2="152" y2="174" stroke="#e9b949" stroke-opacity="0.85" stroke-width="1.5"/>
+          <text x="87" y="212" text-anchor="middle" fill="#ffffff" font-family="Noto Sans SC, sans-serif" font-weight="700" font-size="12">7 环节自动串联</text>
+          <text x="87" y="232" text-anchor="middle" fill="#e9b949" font-family="Noto Sans SC, sans-serif" font-weight="700" font-size="12">支持在线交互体验</text>
+          <rect x="24" y="258" width="126" height="22" rx="11" fill="rgba(47,99,255,0.28)" stroke="rgba(169,188,255,0.4)"/>
+          <text x="87" y="273" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="9.5">INTERACTIVE DEMO</text>
+        </g>
+        <text x="42" y="336" fill="#a9bcff" fill-opacity="0.9" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">PROJECT 01 // AUTO CLIP PIPELINE</text>
+      </svg>
+    `;
+  }
+
+  function makeWorkCoverSvg(idx, code, app) {
+    if (app && app.id === "auto-clip") {
+      return makeAutoClipCoverSvg(false);
+    }
     const cx = idx === 0 ? "72%" : "28%";
     const cy = idx === 0 ? "32%" : "64%";
     const nodeX = idx === 0 ? 410 : 190;
@@ -116,6 +313,8 @@
   // 2. HYDRATE CONTENT FOR HOME TEASERS & ALL 4 VIEWS
   // =========================================================================
   let activeArticleCategory = "ALL";
+  let activeArticlePage = 1;
+  const ARTICLES_PER_PAGE = 3;
 
   function renderPrinciples() {
     const grid = document.getElementById("principles-grid");
@@ -187,6 +386,23 @@
     });
   }
 
+  function parseArticleDateValue(dateStr) {
+    const m = String(dateStr || "").match(/(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})/);
+    if (!m) return -1;
+    return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  }
+
+  function getSortedArticles() {
+    if (!Array.isArray(CONTENT.articles)) return [];
+    return CONTENT.articles
+      .map((art, origIdx) => ({ art, origIdx, ts: parseArticleDateValue(art.date) }))
+      .sort((a, b) => (b.ts !== a.ts ? b.ts - a.ts : a.origIdx - b.origIdx))
+      .map((entry, sortedIdx) => ({
+        ...entry.art,
+        index: String(sortedIdx + 1).padStart(2, "0"),
+      }));
+  }
+
   function renderHomePreviews() {
     // 2 selected work preview cards on Home
     const workGrid = document.getElementById("home-work-grid");
@@ -196,13 +412,14 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "work-card";
-        const name = Array.isArray(app.titleLines) ? app.titleLines.join(" · ") : app.code;
+        const name = app.title || (Array.isArray(app.titleLines) ? app.titleLines.join(" · ") : app.code);
+        const isLive = app.status === "published";
         btn.innerHTML = `
-          <div class="work-cover">${makeWorkCoverSvg(idx, app.code || `APP 0${idx + 1}`)}</div>
+          <div class="work-cover">${makeWorkCoverSvg(idx, app.code || `APP 0${idx + 1}`, app)}</div>
           <div class="work-body">
             <div class="work-meta">
               <span>${escapeHtml(app.platform || "APP")}</span>
-              <span>${escapeHtml(app.cta || "即将上线")} ↗</span>
+              <span class="${isLive ? "work-live-pill" : ""}">${escapeHtml(app.cta || "即将上线")} ↗</span>
             </div>
             <h3 class="work-name">${escapeHtml(name)}</h3>
             <p class="work-desc">${escapeHtml(app.summary || "")}</p>
@@ -213,17 +430,21 @@
       });
     }
 
-    // 3 selected article preview cards on Home
+    // 3 selected article preview cards on Home (always newest first)
     const wrGrid = document.getElementById("home-writing-grid");
-    if (wrGrid && Array.isArray(CONTENT.articles)) {
+    const sortedArticles = getSortedArticles();
+    if (wrGrid && sortedArticles.length) {
       wrGrid.innerHTML = "";
-      CONTENT.articles.slice(0, 3).forEach((art, idx) => {
+      sortedArticles.slice(0, 3).forEach((art, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "wp-card";
+        const coverHtml = art.cover
+          ? `<div class="wp-cover"><img src="${escapeHtml(art.cover)}" alt="${escapeHtml(art.title || "")}" loading="lazy" /></div>`
+          : "";
         btn.innerHTML = `
+          ${coverHtml}
           <div class="wp-top">
-            <span class="wp-idx">${escapeHtml(art.index || String(idx + 1).padStart(2, "0"))}</span>
             <span class="wp-date">${escapeHtml(art.category || "NOTE")} · ${escapeHtml(art.date || "待发布")}</span>
           </div>
           <h3 class="wp-title">${escapeHtml(art.title || "")}</h3>
@@ -241,9 +462,10 @@
 
   function renderWritingFilters() {
     const wrap = document.getElementById("writing-filters");
-    if (!wrap || !Array.isArray(CONTENT.articles)) return;
+    const sortedArticles = getSortedArticles();
+    if (!wrap || !sortedArticles.length) return;
     const cats = ["ALL"];
-    CONTENT.articles.forEach((a) => {
+    sortedArticles.forEach((a) => {
       if (a.category && !cats.includes(a.category)) cats.push(a.category);
     });
     wrap.innerHTML = "";
@@ -254,6 +476,7 @@
       btn.textContent = cat === "ALL" ? "ALL · 全部" : cat;
       btn.addEventListener("click", () => {
         activeArticleCategory = cat;
+        activeArticlePage = 1;
         wrap.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("is-active"));
         btn.classList.add("is-active");
         renderArticles();
@@ -262,35 +485,127 @@
     });
   }
 
+  function scrollToWritingTop() {
+    const filters = document.getElementById("writing-filters");
+    if (filters) {
+      const top = filters.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  }
+
+  function renderWritingPagination(totalItems, totalPages) {
+    const nav = document.getElementById("writing-pagination");
+    if (!nav) return;
+    if (totalPages <= 1) {
+      nav.hidden = true;
+      nav.innerHTML = "";
+      return;
+    }
+    nav.hidden = false;
+    nav.innerHTML = "";
+
+    const meta = document.createElement("span");
+    meta.className = "page-meta";
+    meta.textContent = `PAGE ${activeArticlePage} / ${totalPages} · 共 ${totalItems} 篇`;
+
+    const controls = document.createElement("div");
+    controls.className = "page-controls";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "page-btn page-nav-btn";
+    prevBtn.disabled = activeArticlePage <= 1;
+    prevBtn.innerHTML = '<span aria-hidden="true">←</span> 上一页';
+    prevBtn.addEventListener("click", () => {
+      if (activeArticlePage > 1) {
+        activeArticlePage -= 1;
+        renderArticles();
+        scrollToWritingTop();
+      }
+    });
+    controls.appendChild(prevBtn);
+
+    const numsWrap = document.createElement("div");
+    numsWrap.className = "page-nums";
+    for (let p = 1; p <= totalPages; p++) {
+      const pBtn = document.createElement("button");
+      pBtn.type = "button";
+      pBtn.className = `page-btn page-num-btn ${p === activeArticlePage ? "is-active" : ""}`;
+      pBtn.textContent = String(p);
+      pBtn.setAttribute("aria-label", `第 ${p} 页`);
+      if (p === activeArticlePage) pBtn.setAttribute("aria-current", "page");
+      pBtn.addEventListener("click", () => {
+        if (p !== activeArticlePage) {
+          activeArticlePage = p;
+          renderArticles();
+          scrollToWritingTop();
+        }
+      });
+      numsWrap.appendChild(pBtn);
+    }
+    controls.appendChild(numsWrap);
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "page-btn page-nav-btn";
+    nextBtn.disabled = activeArticlePage >= totalPages;
+    nextBtn.innerHTML = '下一页 <span aria-hidden="true">→</span>';
+    nextBtn.addEventListener("click", () => {
+      if (activeArticlePage < totalPages) {
+        activeArticlePage += 1;
+        renderArticles();
+        scrollToWritingTop();
+      }
+    });
+    controls.appendChild(nextBtn);
+
+    nav.appendChild(meta);
+    nav.appendChild(controls);
+  }
+
   function renderArticles() {
     const list = document.getElementById("articles-list");
-    if (!list || !Array.isArray(CONTENT.articles)) return;
+    const sortedArticles = getSortedArticles();
+    if (!list || !sortedArticles.length) return;
     list.innerHTML = "";
 
-    const items =
+    const filtered =
       activeArticleCategory === "ALL"
-        ? CONTENT.articles
-        : CONTENT.articles.filter((a) => a.category === activeArticleCategory);
+        ? sortedArticles
+        : sortedArticles.filter((a) => a.category === activeArticleCategory);
 
-    items.forEach((art, idx) => {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / ARTICLES_PER_PAGE));
+    if (activeArticlePage > totalPages) activeArticlePage = totalPages;
+    if (activeArticlePage < 1) activeArticlePage = 1;
+
+    const startIdx = (activeArticlePage - 1) * ARTICLES_PER_PAGE;
+    const pageItems = filtered.slice(startIdx, startIdx + ARTICLES_PER_PAGE);
+
+    pageItems.forEach((art, idx) => {
       const li = document.createElement("li");
       li.className = "art-item";
       const isLive = art.status === "published";
-      const numStr = art.index || String(idx + 1).padStart(2, "0");
+      const numStr = String(startIdx + idx + 1).padStart(2, "0");
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "art-btn";
+      const coverThumb = art.cover
+        ? `<span class="art-cover"><img src="${escapeHtml(art.cover)}" alt="${escapeHtml(art.title || "")}" loading="lazy" /></span>`
+        : "";
       btn.innerHTML = `
-        <span class="art-num">${escapeHtml(numStr)}</span>
         <span class="art-main">
           <span class="art-meta">
             <span>${escapeHtml(art.category || "NOTE")}</span>
             <span class="art-badge ${isLive ? "is-live" : ""}">${isLive ? "已发布" : "预留位"}</span>
             <span>${escapeHtml(art.date || "")}</span>
+            ${art.readTime && isLive ? `<span>· ${escapeHtml(art.readTime)}</span>` : ""}
           </span>
           <span class="art-title">${escapeHtml(art.title)}</span>
           <span class="art-summary">${escapeHtml(art.summary)}</span>
+          ${coverThumb}
         </span>
         <span class="art-arrow" aria-hidden="true">↗</span>
       `;
@@ -298,6 +613,8 @@
       li.appendChild(btn);
       list.appendChild(li);
     });
+
+    renderWritingPagination(filtered.length, totalPages);
   }
 
   function renderApps() {
@@ -308,11 +625,16 @@
     CONTENT.apps.forEach((app) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "app-card";
+      const isLive = app.status === "published";
+      btn.className = `app-card ${isLive ? "is-live" : ""}`;
       const iconSvg = ICON_SVGS[app.icon] || ICON_SVGS.phone;
       const lines = Array.isArray(app.titleLines) ? app.titleLines : [app.code || "APP", app.title || ""];
+      const liveBadge = isLive ? '<span class="app-live-badge"><i aria-hidden="true"></i>可交互体验</span>' : "";
       btn.innerHTML = `
-        <span class="app-icon" aria-hidden="true">${iconSvg}</span>
+        <span class="app-card-top">
+          <span class="app-icon" aria-hidden="true">${iconSvg}</span>
+          ${liveBadge}
+        </span>
         <span class="app-platform">${escapeHtml(app.platform || "APP")}</span>
         <span class="app-title">
           <span>${escapeHtml(lines[0] || "")}</span>
@@ -400,9 +722,11 @@
   });
 
   // =========================================================================
-  // 3. MODAL / READER DRAWER
+  // 3. MODAL / EDITORIAL ARTICLE READER & IMAGE LIGHTBOX
   // =========================================================================
   const modalBackdrop = document.getElementById("detail-modal");
+  const modalScroll = document.getElementById("modal-scroll");
+  const modalProgress = document.getElementById("modal-progress");
   const modalKicker = document.getElementById("modal-kicker");
   const modalTitle = document.getElementById("modal-title");
   const modalMeta = document.getElementById("modal-meta");
@@ -410,15 +734,111 @@
   const modalFoot = document.getElementById("modal-foot");
   const modalClose = document.getElementById("modal-close");
 
+  const lightbox = document.getElementById("img-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCap = document.getElementById("lightbox-cap");
+  const lightboxClose = document.getElementById("lightbox-close");
+
   let lastFocused = null;
 
-  function showModal({ kicker, title, meta, bodyHtml, footHtml }) {
+  function formatInlineMarkdown(text) {
+    let html = escapeHtml(text);
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/`([^`]+)`/g, '<code class="inline-tag">$1</code>');
+    return html;
+  }
+
+  function renderArticleBlocks(blocks) {
+    return blocks
+      .map((blk) => {
+        if (typeof blk === "string") return `<p>${formatInlineMarkdown(blk)}</p>`;
+        switch (blk.type) {
+          case "h2":
+            return `<h4 class="art-h2">${formatInlineMarkdown(blk.text)}</h4>`;
+          case "h3":
+            return `<h5 class="art-h3">${formatInlineMarkdown(blk.text)}</h5>`;
+          case "ul":
+            return `<ul class="art-ul">${(blk.items || [])
+              .map((it) => `<li>${formatInlineMarkdown(it)}</li>`)
+              .join("")}</ul>`;
+          case "ol":
+            return `<ol class="art-ol">${(blk.items || [])
+              .map((it) => `<li>${formatInlineMarkdown(it)}</li>`)
+              .join("")}</ol>`;
+          case "img":
+            return `
+              <figure class="art-figure">
+                <button type="button" class="art-figure-btn" data-zoom-src="${escapeHtml(blk.src)}" data-zoom-cap="${escapeHtml(blk.caption || blk.alt || "")}" aria-label="点击放大查看配图">
+                  <img src="${escapeHtml(blk.src)}" alt="${escapeHtml(blk.alt || blk.caption || "")}" loading="lazy" />
+                </button>
+                ${blk.caption ? `<figcaption>${escapeHtml(blk.caption)}</figcaption>` : ""}
+              </figure>
+            `;
+          case "callout":
+            return `
+              <div class="art-callout">
+                ${blk.title ? `<p class="art-callout-title">${formatInlineMarkdown(blk.title)}</p>` : ""}
+                <ol class="art-ol">${(blk.items || [])
+                  .map((it) => `<li>${formatInlineMarkdown(it)}</li>`)
+                  .join("")}</ol>
+              </div>
+            `;
+          case "note":
+            return `<p class="art-ref-note">${formatInlineMarkdown(blk.text || "")}</p>`;
+          case "p":
+          default:
+            return `<p>${formatInlineMarkdown(blk.text || "")}</p>`;
+        }
+      })
+      .join("");
+  }
+
+  function openLightbox(src, caption) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || "";
+    if (lightboxCap) lightboxCap.textContent = caption || "";
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    if (modalBackdrop.classList.contains("is-open")) modalClose.focus();
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  if (modalScroll && modalProgress) {
+    modalScroll.addEventListener(
+      "scroll",
+      () => {
+        const max = modalScroll.scrollHeight - modalScroll.clientHeight;
+        const pct = max > 0 ? clamp(modalScroll.scrollTop / max) * 100 : 0;
+        modalProgress.style.width = `${pct.toFixed(1)}%`;
+      },
+      { passive: true }
+    );
+  }
+
+  function showModal({ kicker, title, meta, bodyHtml, footHtml, isArticle = false }) {
     lastFocused = document.activeElement;
+    modalBackdrop.classList.toggle("is-article", Boolean(isArticle));
     modalKicker.textContent = kicker;
     modalTitle.textContent = title;
     modalMeta.textContent = meta;
     modalBody.innerHTML = bodyHtml;
     modalFoot.innerHTML = footHtml;
+    if (modalScroll) modalScroll.scrollTop = 0;
+    if (modalProgress) modalProgress.style.width = "0%";
     modalBackdrop.classList.add("is-open");
     modalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -426,40 +846,340 @@
   }
 
   function hideModal() {
-    modalBackdrop.classList.remove("is-open");
+    if (lightbox && lightbox.classList.contains("is-open")) closeLightbox();
+    modalBackdrop.classList.remove("is-open", "is-article");
     modalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    // Restore view hash if currently on #article/<id>
+    if (window.location.hash && window.location.hash.startsWith("#article/")) {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({ view: currentView }, "", `#${currentView}`);
+      }
+    }
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
   }
 
-  function openArticle(art) {
+  const readProgressEl = document.getElementById("read-progress");
+  const articleBackBtn = document.getElementById("article-back-btn");
+  const articleShareBtn = document.getElementById("article-share-btn");
+  const articleSerialEl = document.getElementById("article-page-serial");
+  const articleMetaEl = document.getElementById("article-page-meta");
+  const articleTitleEl = document.getElementById("article-page-title");
+  const articleSummaryEl = document.getElementById("article-page-summary");
+  const articleBodyEl = document.getElementById("article-page-body");
+  const articleDateFootEl = document.getElementById("article-page-datefoot");
+
+  let activeArticle = null;
+  let articleReturnView = "writing";
+
+  const projectBackBtn = document.getElementById("project-back-btn");
+  const projectShareBtn = document.getElementById("project-share-btn");
+  const projectSerialEl = document.getElementById("project-page-serial");
+  const projectMetaEl = document.getElementById("project-page-meta");
+  const projectTitleEl = document.getElementById("project-page-title");
+  const projectSummaryEl = document.getElementById("project-page-summary");
+  const projectTagsEl = document.getElementById("project-page-tags");
+  const projectActionsEl = document.getElementById("project-header-actions");
+  const projectHeroEl = document.getElementById("project-hero-visual");
+  const projectMetricsEl = document.getElementById("project-metrics-strip");
+  const projectWbSection = document.getElementById("project-workbench-section");
+  const projectWbRoot = document.getElementById("project-workbench-root");
+  const projectBodyEl = document.getElementById("project-editorial-body");
+  const projectFootEl = document.getElementById("project-page-foot");
+
+  let activeProject = null;
+  let projectReturnView = "projects";
+
+  function updateReadProgress() {
+    if (!readProgressEl) return;
+    if (currentView !== "article" && currentView !== "project") {
+      readProgressEl.classList.remove("is-visible");
+      readProgressEl.style.width = "0%";
+      return;
+    }
+    readProgressEl.classList.add("is-visible");
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const pct = clamp((window.scrollY || 0) / max) * 100;
+    readProgressEl.style.width = `${pct.toFixed(1)}%`;
+  }
+
+  window.addEventListener("scroll", updateReadProgress, { passive: true });
+
+  function renderArticlePage(art) {
+    if (!art) return;
+    activeArticle = art;
+    const isLive = art.status === "published";
+    const numStr = art.index || "01";
+    if (articleSerialEl) articleSerialEl.textContent = `WRITING · ${numStr}`;
+    if (articleMetaEl) {
+      articleMetaEl.innerHTML = `
+        <span class="article-cat-pill">${escapeHtml(art.category || "ARTICLE")}</span>
+        <span>${escapeHtml(art.date || "待发布")}</span>
+        ${art.readTime ? `<span>· ${escapeHtml(art.readTime)}</span>` : ""}
+        ${isLive ? `<span>· 点击配图可放大查看</span>` : ""}
+      `;
+    }
+    if (articleTitleEl) articleTitleEl.textContent = art.title || "";
+    if (articleSummaryEl) {
+      articleSummaryEl.textContent = art.summary || "";
+      articleSummaryEl.style.display = art.summary ? "" : "none";
+    }
+    if (articleBodyEl) {
+      const hasRichBlocks = Array.isArray(art.blocks) && art.blocks.length > 0;
+      if (hasRichBlocks) {
+        articleBodyEl.innerHTML = renderArticleBlocks(art.blocks);
+      } else {
+        const paras = (Array.isArray(art.content) && art.content.length ? art.content : [art.summary || "文章内容筹备中，敬请期待。"])
+          .map((p) => `<p>${formatInlineMarkdown(p)}</p>`)
+          .join("");
+        articleBodyEl.innerHTML = `<div class="article-coming-box">${paras}</div>`;
+      }
+    }
+    if (articleDateFootEl) {
+      articleDateFootEl.textContent = isLive
+        ? `发布于 ${art.date || ""} · AI 不该停在概念里，而要真正落在业务中。`
+        : "该文章位正在整理与撰写中，敬请期待。";
+    }
+    if (articleBackBtn) {
+      articleBackBtn.innerHTML =
+        articleReturnView === "home"
+          ? '<span aria-hidden="true">←</span> 返回首页'
+          : '<span aria-hidden="true">←</span> 返回文章列表';
+    }
+  }
+
+  if (articleBackBtn) {
+    articleBackBtn.addEventListener("click", () => {
+      switchView(articleReturnView === "home" ? "home" : "writing", true);
+    });
+  }
+
+  if (articleShareBtn) {
+    articleShareBtn.addEventListener("click", () => {
+      const url = window.location.href;
+      const done = () => {
+        articleShareBtn.textContent = "已复制链接 ✓";
+        window.setTimeout(() => {
+          articleShareBtn.textContent = "复制文章链接";
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => {
+          fallbackCopy(url);
+          done();
+        });
+      } else {
+        fallbackCopy(url);
+        done();
+      }
+    });
+  }
+
+  function openArticle(art, syncHash = true) {
+    if (!art) return;
     if (art.url && art.status === "published") {
       window.open(art.url, "_blank", "noopener,noreferrer");
       return;
     }
-    const isLive = art.status === "published";
-    const paragraphs = Array.isArray(art.content) && art.content.length ? art.content : [art.summary];
-    const bodyHtml = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-    const footHtml = `
-      <span class="modal-note">${isLive ? "MATINGHAO.COM · WRITING" : "STATUS · 文章内容筹备中，敬请期待"}</span>
-      ${
-        art.url
-          ? `<a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-fill">前往阅读 ↗</a>`
-          : `<button type="button" class="btn btn-out" id="modal-ok-btn">返回浏览</button>`
+    if (currentView !== "article") {
+      articleReturnView = currentView === "home" ? "home" : "writing";
+    }
+    renderArticlePage(art);
+    switchView("article", false);
+
+    const slug = art.id || `slot-${art.index || "01"}`;
+    document.title = `${art.title} · 马廷昊-持续进化的AIPM`;
+    if (syncHash && window.location.hash !== `#article/${slug}`) {
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ view: "article", article: slug }, "", `#article/${slug}`);
+      } else {
+        window.location.hash = `#article/${slug}`;
       }
-    `;
-    showModal({
-      kicker: `WRITING · ${art.index || "01"} · ${art.category || "ARTICLE"}`,
-      title: art.title,
-      meta: `${art.date || "待发布"} · ${art.readTime || "预留位"}`,
-      bodyHtml,
-      footHtml,
-    });
-    const okBtn = document.getElementById("modal-ok-btn");
-    if (okBtn) okBtn.addEventListener("click", hideModal);
+    }
+    updateReadProgress();
   }
 
-  function openApp(app) {
+  // Click delegation for zoomable article figures (both article page & modal)
+  document.addEventListener("click", (e) => {
+    const zoomBtn = e.target.closest("[data-zoom-src]");
+    if (!zoomBtn) return;
+    openLightbox(zoomBtn.dataset.zoomSrc, zoomBtn.dataset.zoomCap);
+  });
+
+  function renderProjectPage(app) {
+    if (!app) return;
+    activeProject = app;
+    const detail = app.detail || {};
+    const numStr = app.index || "01";
+    const displayTitle = app.title || (Array.isArray(app.titleLines) ? app.titleLines.join(" · ") : app.code);
+
+    if (projectSerialEl) projectSerialEl.textContent = `PROJECT · ${numStr}`;
+    if (projectMetaEl) {
+      projectMetaEl.innerHTML = `
+        <span class="article-cat-pill">${escapeHtml(app.category || app.platform || "PROJECT")}</span>
+        ${app.year ? `<span>${escapeHtml(app.year)}</span>` : ""}
+        ${app.hasInteractiveDemo ? `<span>· 纯前端可交互体验</span>` : ""}
+      `;
+    }
+    if (projectTitleEl) projectTitleEl.textContent = displayTitle;
+    if (projectSummaryEl) {
+      projectSummaryEl.textContent = detail.subtitle || app.summary || "";
+    }
+    if (projectTagsEl) {
+      const tags = Array.isArray(app.tags) ? app.tags : [];
+      projectTagsEl.innerHTML = tags.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+    }
+    if (projectActionsEl) {
+      const demoBtn = app.hasInteractiveDemo
+        ? `<button type="button" class="btn btn-fill" id="project-jump-demo">进入交互功能展示台 ↓</button>`
+        : "";
+      const extBtn = app.url
+        ? `<a href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-out">访问外部链接 ↗</a>`
+        : `<a href="mailto:matinghao1@outlook.com" class="btn btn-out">交流方案 ↗</a>`;
+      projectActionsEl.innerHTML = `${demoBtn}${extBtn}`;
+      const jumpBtn = document.getElementById("project-jump-demo");
+      if (jumpBtn && projectWbSection) {
+        jumpBtn.addEventListener("click", () => {
+          const top = projectWbSection.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
+        });
+      }
+    }
+    if (projectHeroEl) {
+      projectHeroEl.innerHTML = app.id === "auto-clip" ? makeAutoClipCoverSvg(true) : makeWorkCoverSvg(0, app.code, app);
+    }
+    if (projectMetricsEl) {
+      const metrics = Array.isArray(detail.metrics) ? detail.metrics : [];
+      projectMetricsEl.innerHTML = metrics
+        .map(
+          (m) => `
+          <div class="pm-item">
+            <span class="pm-value">${escapeHtml(m.value)}</span>
+            <span class="pm-label">${escapeHtml(m.label)}</span>
+          </div>`
+        )
+        .join("");
+      projectMetricsEl.hidden = metrics.length === 0;
+    }
+    if (projectWbSection && projectWbRoot) {
+      if (app.hasInteractiveDemo && window.AutoClipWorkbench && typeof window.AutoClipWorkbench.mount === "function") {
+        projectWbSection.hidden = false;
+        window.AutoClipWorkbench.mount(projectWbRoot);
+      } else {
+        projectWbSection.hidden = true;
+        projectWbRoot.innerHTML = "";
+      }
+    }
+    if (projectBodyEl) {
+      const leadHtml = Array.isArray(detail.leadParagraphs) && detail.leadParagraphs.length
+        ? `<section class="project-ed-block project-lead-prose">
+             <p class="ed-kicker">01 / OVERVIEW · 项目定位</p>
+             <h2 class="project-section-title">为什么做这套自动化剪辑流水线</h2>
+             <div class="project-lead-copy">${detail.leadParagraphs.map((p) => `<p>${formatInlineMarkdown(p)}</p>`).join("")}</div>
+           </section>`
+        : "";
+
+      const featuresHtml = Array.isArray(detail.features) && detail.features.length
+        ? `<section class="project-ed-block">
+             <p class="ed-kicker">02 / CAPABILITIES · 核心功能模块</p>
+             <h2 class="project-section-title">从原始录屏到数据复盘的完整闭环</h2>
+             <div class="project-features-grid">
+               ${detail.features
+                 .map(
+                   (f) => `
+                   <article class="pf-card">
+                     <span class="pf-step">${escapeHtml(f.step)}</span>
+                     <h3 class="pf-name">${escapeHtml(f.name)}</h3>
+                     <p class="pf-desc">${escapeHtml(f.desc)}</p>
+                   </article>`
+                 )
+                 .join("")}
+             </div>
+           </section>`
+        : "";
+
+      const boundariesHtml = Array.isArray(detail.boundaries) && detail.boundaries.length
+        ? `<section class="project-ed-block">
+             <p class="ed-kicker">03 / DESIGN PRINCIPLES · 人机协作与风控设计</p>
+             <h2 class="project-section-title">把确定性交给系统，把判断权留给人</h2>
+             <div class="project-boundaries-grid">
+               ${detail.boundaries
+                 .map(
+                   (b) => `
+                   <article class="pb-card">
+                     <span class="pb-tag">${escapeHtml(b.tag)}</span>
+                     <h3 class="pb-title">${escapeHtml(b.title)}</h3>
+                     <p class="pb-text">${escapeHtml(b.text)}</p>
+                   </article>`
+                 )
+                 .join("")}
+             </div>
+           </section>`
+        : "";
+
+      projectBodyEl.innerHTML = `${leadHtml}${featuresHtml}${boundariesHtml}`;
+    }
+    if (projectFootEl) {
+      projectFootEl.textContent = `${app.year || "2026"} · AI 不该停在概念里，而要真正落在业务中。`;
+    }
+    if (projectBackBtn) {
+      projectBackBtn.innerHTML =
+        projectReturnView === "home"
+          ? '<span aria-hidden="true">←</span> 返回首页'
+          : '<span aria-hidden="true">←</span> 返回全部项目';
+    }
+  }
+
+  if (projectBackBtn) {
+    projectBackBtn.addEventListener("click", () => {
+      switchView(projectReturnView === "home" ? "home" : "projects", true);
+    });
+  }
+
+  if (projectShareBtn) {
+    projectShareBtn.addEventListener("click", () => {
+      const url = window.location.href;
+      const done = () => {
+        projectShareBtn.textContent = "已复制链接 ✓";
+        window.setTimeout(() => {
+          projectShareBtn.textContent = "复制项目链接";
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => {
+          fallbackCopy(url);
+          done();
+        });
+      } else {
+        fallbackCopy(url);
+        done();
+      }
+    });
+  }
+
+  function openApp(app, syncHash = true) {
+    if (!app) return;
+    if (app.hasDetailPage || app.detail) {
+      if (currentView !== "project") {
+        projectReturnView = currentView === "home" ? "home" : "projects";
+      }
+      renderProjectPage(app);
+      switchView("project", false);
+
+      const slug = app.id || `project-${app.index || "01"}`;
+      const displayTitle = app.title || (Array.isArray(app.titleLines) ? app.titleLines.join(" · ") : app.code);
+      document.title = `${displayTitle} · 马廷昊-持续进化的AIPM`;
+      if (syncHash && window.location.hash !== `#project/${slug}`) {
+        if (window.history && window.history.pushState) {
+          window.history.pushState({ view: "project", project: slug }, "", `#project/${slug}`);
+        } else {
+          window.location.hash = `#project/${slug}`;
+        }
+      }
+      updateReadProgress();
+      return;
+    }
     if (app.url && app.status === "published") {
       window.open(app.url, "_blank", "noopener,noreferrer");
       return;
@@ -484,6 +1204,7 @@
       meta: isLive ? "已上线作品" : "独立 App 项目预留位",
       bodyHtml,
       footHtml,
+      isArticle: false,
     });
     const okBtn = document.getElementById("modal-ok-btn");
     if (okBtn) okBtn.addEventListener("click", hideModal);
@@ -494,7 +1215,12 @@
     if (e.target === modalBackdrop) hideModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) hideModal();
+    if (e.key !== "Escape") return;
+    if (lightbox && lightbox.classList.contains("is-open")) {
+      closeLightbox();
+    } else if (modalBackdrop.classList.contains("is-open")) {
+      hideModal();
+    }
   });
 
   // =========================================================================
@@ -1289,24 +2015,75 @@
   // =========================================================================
   // 8. FOUR-VIEW CLIENT ROUTER (01 首页 / 02 文章 / 03 项目 / 04 关于我)
   // =========================================================================
-  const VALID_VIEWS = ["home", "writing", "projects", "about"];
+  const VALID_VIEWS = ["home", "writing", "article", "projects", "project", "about"];
   const routeBar = document.getElementById("route-bar");
   const navTabs = Array.from(document.querySelectorAll(".topnav .nav-tab"));
   const pageViews = {
     home: document.getElementById("view-home"),
     writing: document.getElementById("view-writing"),
+    article: document.getElementById("view-article"),
     projects: document.getElementById("view-projects"),
+    project: document.getElementById("view-project"),
     about: document.getElementById("view-about"),
   };
 
   let currentView = "home";
   let hasInitialAnimated = false;
 
+  function findArticleBySlug(slug) {
+    return getSortedArticles().find(
+      (a) => a.id === slug || `slot-${a.index}` === slug
+    );
+  }
+
+  function findAppBySlug(slug) {
+    return (CONTENT.apps || []).find(
+      (a) => a.id === slug || `project-${a.index}` === slug
+    );
+  }
+
   function parseHashRoute() {
-    const raw = (window.location.hash || "").replace(/^#/, "").toLowerCase();
-    if (raw === "apps") return "projects";
-    if (raw === "top" || raw === "") return "home";
-    return VALID_VIEWS.includes(raw) ? raw : "home";
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    const lower = raw.toLowerCase();
+    if (lower.startsWith("article/")) {
+      const slug = raw.slice("article/".length);
+      return findArticleBySlug(slug) ? "article" : "writing";
+    }
+    if (lower.startsWith("project/")) {
+      const slug = raw.slice("project/".length);
+      return findAppBySlug(slug) ? "project" : "projects";
+    }
+    if (lower === "apps") return "projects";
+    if (lower === "top" || lower === "") return "home";
+    return VALID_VIEWS.includes(lower) ? lower : "home";
+  }
+
+  function hydrateRouteFromHash() {
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    const lower = raw.toLowerCase();
+    if (lower.startsWith("article/")) {
+      const art = findArticleBySlug(raw.slice("article/".length));
+      if (art) {
+        articleReturnView = "writing";
+        renderArticlePage(art);
+        switchView("article", false);
+        document.title = `${art.title} · 马廷昊-持续进化的AIPM`;
+        updateReadProgress();
+        return;
+      }
+    }
+    if (lower.startsWith("project/")) {
+      const app = findAppBySlug(raw.slice("project/".length));
+      if (app && (app.hasDetailPage || app.detail)) {
+        projectReturnView = "projects";
+        renderProjectPage(app);
+        switchView("project", false);
+        document.title = `${app.title || app.code} · 马廷昊-持续进化的AIPM`;
+        updateReadProgress();
+        return;
+      }
+    }
+    switchView(parseHashRoute(), false);
   }
 
   function triggerRouteBar() {
@@ -1356,9 +2133,15 @@
     if (next !== "home") {
       hzEl.style.display = "none";
     }
+    if (next !== "project" && window.AutoClipWorkbench && typeof window.AutoClipWorkbench.unmount === "function") {
+      window.AutoClipWorkbench.unmount();
+    }
+    document.body.classList.toggle("is-reading", next === "article" || next === "project");
 
+    // Highlight matching top tab (article detail keeps 02 文章, project detail keeps 03 项目)
+    const activeTabKey = next === "article" ? "writing" : next === "project" ? "projects" : next;
     navTabs.forEach((tab) => {
-      const isNow = tab.dataset.route === next;
+      const isNow = tab.dataset.route === activeTabKey;
       tab.classList.toggle("is-active", isNow);
       if (isNow) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
@@ -1367,12 +2150,14 @@
     const titleMap = {
       home: "马廷昊-持续进化的AIPM",
       writing: "文章 · 马廷昊-持续进化的AIPM",
+      article: activeArticle ? `${activeArticle.title} · 马廷昊-持续进化的AIPM` : "文章 · 马廷昊-持续进化的AIPM",
       projects: "项目 · 马廷昊-持续进化的AIPM",
+      project: activeProject ? `${activeProject.title || activeProject.code} · 马廷昊-持续进化的AIPM` : "项目 · 马廷昊-持续进化的AIPM",
       about: "关于我 · 马廷昊-持续进化的AIPM",
     };
     document.title = titleMap[next] || "马廷昊-持续进化的AIPM";
 
-    if (updateHash && window.location.hash !== `#${next}`) {
+    if (updateHash && next !== "article" && next !== "project" && window.location.hash !== `#${next}`) {
       if (window.history && window.history.pushState) {
         window.history.pushState({ view: next }, "", `#${next}`);
       } else {
@@ -1381,6 +2166,7 @@
     }
 
     window.scrollTo(0, 0);
+    updateReadProgress();
 
     if (hasInitialAnimated && changed) {
       triggerRouteBar();
@@ -1404,8 +2190,8 @@
     switchView(trigger.dataset.route, true);
   });
 
-  window.addEventListener("hashchange", () => switchView(parseHashRoute(), false));
-  window.addEventListener("popstate", () => switchView(parseHashRoute(), false));
+  window.addEventListener("hashchange", hydrateRouteFromHash);
+  window.addEventListener("popstate", hydrateRouteFromHash);
 
   // =========================================================================
   // 9. INITIAL ENTRANCE TIMELINE
@@ -1490,8 +2276,7 @@
   renderApps();
   renderAbout();
 
-  const initialView = parseHashRoute();
-  switchView(initialView, false);
+  hydrateRouteFromHash();
   updateHomeLayout();
   resizeStageCanvas();
   runInitialEntrance();
